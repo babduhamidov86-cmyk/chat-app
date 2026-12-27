@@ -24,6 +24,19 @@ async def health(request: Request):
     return JSONResponse({"ok": True, "time": now(), "bot": config.BOT_USERNAME or "", "bot_ready": bool(config.BOT_TOKEN), "bot_running": bot_running()})
 
 
+async def rtc_config(request: Request):
+    """Autentifikatsiyalangan foydalanuvchiga ICE serverlar (STUN/TURN) konfigini qaytaradi."""
+    token = request.headers.get("x-token") or request.query_params.get("token") or ""
+    user = get_user_by_token(token)
+    if not user:
+        return json_err("Avtorizatsiya talab qilinadi", 401)
+    return JSONResponse({
+        "iceServers": config.ice_servers(),
+        "iceCandidatePoolSize": 4,
+        "iceTransportPolicy": "all",
+    })
+
+
 async def auth_request_code(request: Request):
     try:
         body = await request.json()

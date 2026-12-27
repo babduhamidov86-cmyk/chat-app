@@ -13,7 +13,7 @@ Telegram uslubidagi to'liq Full-Stack messenjer: Telegram bot orqali telefon tas
 - **Suhbatlar:** kontaktlar (ID yoki telefon orqali), shaxsiy chatlar, guruhlar (egasi, a'zolar, taklif havolasi, tizim xabarlari, bo'sh guruh o'chirilishi), kanallar (faqat egasi yozadi), "Saqlangan xabarlar".
 - **Xabarlar:** matn, rasm, video, ovoz, fayl, stiker; javob (reply), tahrirlash, o'chirish (`all`/`me`), forward, reaksiyalar, qadash (pin), o'qilganlik va yetkazilganlik ticklari, "yozmoqda" indikatori, unread hisoblagich, oxirgi 300 xabar tarixi.
 - **Optimistik UI:** `client_id` echo, `tmp:` xabarlar, `sending/failed` holatlari, local blob URL revoke.
-- **Qo'ng'iroqlar:** WebRTC P2P audio/video, STUN, SDP/ICE relay, 35 s ringing timeout, oflayn foydalanuvchiga `call_pending` + keyin ulanganda `call_delivered`, missed-call push, PiP va `speaking` indikatori.
+- **Qo'ng'iroqlar:** WebRTC P2P audio/video, STUN + TURN relay (CGNAT/firewall orqasida ham ulanadi), SDP/ICE relay, ICE restart va ulanish nazorati, 35 s ringing timeout, oflayn foydalanuvchiga `call_pending` + keyin ulanganda `call_delivered`, missed-call push, PiP va `speaking` indikatori.
 - **UX:** v14 dizayn — accent rang tanlash, sidebar resizer, visualViewport sinxronizatsiyasi, command palette (`Ctrl/Cmd+K`), info panel (Info/Media/Qidiruv), xabarlarni guruhlash, swipe-reply, kontekst menyu, lightbox gesture, ovozli xabar waveform/seek, tungi/kunduzgi mavzu, animatsiyalar.
 - **Xavfsizlik:** qat'iy CSP, `esc()` bilan ekranlash, `asset()` bilan tokenli fayl havolalari, token hash (SHA-256), rate-limitlar, CSRF Origin tekshiruvi, body hajm nazorati, fayl kengaytmasi oq ro'yxati + magic-bytes tekshiruvi, path traversal himoyasi, maxfiylik (qidiruv faqat kontaktlar ichida).
 
@@ -92,6 +92,13 @@ TELEGRAM_BOT_TOKEN="123:ABC..." TELEGRAM_BOT_USERNAME="my_bot" python3 server.py
 | `HOST` | `127.0.0.1` | Tinglash manzili (`0.0.0.0` — tashqi tarmoq/Docker uchun) |
 | `PORT` | `8000` | Port |
 | `CHAT_APP_DATA_DIR` | loyiha ildizi | `messenger.db` va `uploads/` joylashadigan papka |
+| `TURN_URLS` | (bepul jamoat TURN) | Vergul bilan ajratilgan TURN URL lar, masalan `turn:turn.example.com:3478?transport=udp,turns:turn.example.com:443?transport=tcp` |
+| `TURN_USERNAME` | bo'sh | TURN foydalanuvchi nomi |
+| `TURN_CREDENTIAL` | bo'sh | TURN paroli |
+| `ICE_SERVERS_JSON` | bo'sh | ICE serverlar ro'yxatini to'liq JSON massiv ko'rinishida berish (ixtiyoriy) |
+| `RTC_PUBLIC_TURN` | `1` | `0` qilinsa, standart jamoat TURN relayi o'chiriladi (faqat `TURN_URLS` yoki `ICE_SERVERS_JSON` ishlatiladi) |
+
+> **Qo'ng'iroqlar va TURN:** Brauzerlar odatda STUN orqali to'g'ridan-to'g'ri (P2P) ulanadi, lekin mobil operatorlarning CGNAT/NAT tarmoqlarida bu imkonsiz bo'lishi mumkin. Shu sabab `/api/rtc-config` orqali TURN serverlar ham beriladi (default: jamoat relayi). Barqaror production uchun Render Environment bo'limida o'z TURN serveringizni `TURN_URLS`, `TURN_USERNAME`, `TURN_CREDENTIAL` orqali ulang.
 
 Cheklanmagan (VIP) raqamlar `backend/core/config.py` dagi `UNLIMITED_PHONES` to'plamida.
 

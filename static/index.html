@@ -6367,17 +6367,50 @@ const STUN = {
   iceServers: [
     { urls: ["stun:stun.l.google.com:19302", "stun:stun1.l.google.com:19302"] },
     { urls: "stun:stun.cloudflare.com:3478" },
-    { urls: "stun:stun.relay.metered.ca:80" },
-    { urls: "stun:global.stun.twilio.com:3478" }
+    { urls: "stun:global.stun.twilio.com:3478" },
+    {
+      urls: [
+        "turn:turn.evan-brass.net:3478?transport=udp",
+        "turn:turn.evan-brass.net:3478?transport=tcp",
+        "turns:turn.evan-brass.net:443?transport=tcp"
+      ],
+      username: "user",
+      credential: "password"
+    }
   ],
   iceCandidatePoolSize: 4,
   bundlePolicy: "max-bundle",
-  rtcpMuxPolicy: "require"
+  rtcpMuxPolicy: "require",
+  iceTransportPolicy: "all"
 };
 let pc = null, localStream = null, currentCall = null, remoteStream = null;
 let incoming = null, pendingIce = [], callTimerInt = null, micOff = false, camOff = false;
 let outgoingToneInt = null, incomingRingInt = null, incomingVibInt = null, qualityInt = null;
-let iceRestarts = 0;
+let iceRestarts = 0, callWatchdogInt = null, callConnectTries = 0, iceRestartAt = 0;
+let rtcConfig = null, rtcConfigPromise = null;
+
+/* ICE serverlar serverdan olinadi (TURN env sozlamalari bilan); xato bo'lsa STUN zaxira ishlatiladi */
+async function loadRtcConfig() {
+  if (rtcConfig) return rtcConfig;
+  if (!rtcConfigPromise) {
+    rtcConfigPromise = (async () => {
+      try {
+        const d = await api("/api/rtc-config");
+        if (d && Array.isArray(d.iceServers) && d.iceServers.length) {
+          rtcConfig = Object.assign({}, STUN, {
+            iceServers: d.iceServers,
+            iceTransportPolicy: d.iceTransportPolicy || STUN.iceTransportPolicy
+          });
+          if (d.iceCandidatePoolSize != null) rtcConfig.iceCandidatePoolSize = d.iceCandidatePoolSize;
+          return rtcConfig;
+        }
+      } catch (e) {}
+      rtcConfig = STUN;
+      return rtcConfig;
+    })();
+  }
+  return rtcConfigPromise;
+}
 
 /* ---------- qo‘ng‘iroq ohanglari (WebAudio) ---------- */
 function playCallTone(kind) {
@@ -6517,6 +6550,7 @@ function startQualityMonitor() {
       }
       const cs = pc.connectionState || pc.iceConnectionState;
       if (cs === "connected" || cs === "completed") {
+        clearCallWatchdog();
         const ratio = recv > 0 ? loss / (loss + recv) : 0;
         let score = 100;
         if (rtt != null) { if (rtt > 0.45) score -= 55; else if (rtt > 0.25) score -= 35; else if (rtt > 0.12) score -= 15; }
@@ -6536,9 +6570,53 @@ function startQualityMonitor() {
   qualityInt = setInterval(tick, 2000);
   setTimeout(tick, 800);
 }
-async function tryRestartIce() {
-  if (!pc || !currentCall || currentCall.role !== "caller" || iceRestarts >= 2) return;
+function clearCallWatchdog() {
+  if (callWatchdogInt) { clearInterval(callWatchdogInt); callWatchdogInt = null; }
+}
+function startCallWatchdog() {
+  clearCallWatchdog();
+  callConnectTries = 0;
+  callWatchdogInt = setInterval(() => {
+    if (!currentCall || !pc) return;
+    const cs = pc.connectionState || pc.iceConnectionState;
+    if (cs === "connected" || cs === "completed") { clearCallWatchdog(); return; }
+    callConnectTries++;
+    if (!pc.remoteDescription || !pc.remoteDescription.type) {
+      // Offer/answer hali yetib bormagan bo'lsa — signalizatsiyani qayta yuboramiz
+      if (callConnectTries === 5) {
+        if (currentCall.role === "callee") sendWS({ type: "call_accept", chat_id: currentCall.chatId, call_id: currentCall.id, mode: currentCall.mode });
+        else createOffer();
+      } else if (callConnectTries >= 18) {
+        setQualityLabel("low", "Ulanish o‘rnatilmadi");
+        toast("Qo‘ng‘iroq ulanmadi. Qayta urinib ko‘ring.");
+        endCall(true);
+      }
+      return;
+    }
+    if (callConnectTries === 8) {
+      setQualityLabel("mid", "Tarmoq tekshirilmoqda...");
+      tryRestartIce(true);
+    } else if (callConnectTries === 15) {
+      setQualityLabel("mid", "TURN orqali qayta urinilmoqda...");
+      tryRestartIce(true);
+    } else if (callConnectTries === 22) {
+      setQualityLabel("mid", "Qayta ulanmoqda...");
+      tryRestartIce(true);
+    } else if (callConnectTries >= 30) {
+      setQualityLabel("low", "Ulanish o‘rnatilmadi");
+      toast("Qo‘ng‘iroq ulanmadi — tarmoq cheklangan. Birozdan so‘ng qayta urinib ko‘ring.");
+      endCall(true);
+    }
+  }, 1000);
+}
+async function tryRestartIce(force) {
+  if (!pc || !currentCall || currentCall.role !== "caller") return;
+  if (iceRestarts >= 4 && !force) return;
+  if (iceRestarts >= 6) return;
   if (typeof pc.restartIce !== "function") return;
+  const nowMs = Date.now();
+  if (!force && nowMs - iceRestartAt < 2500) return;
+  iceRestartAt = nowMs;
   iceRestarts++;
   try {
     setQualityLabel("mid", "Qayta ulanmoqda...");
@@ -6622,24 +6700,31 @@ async function onCallAccepted(d) {
   if (d.from_name) currentCall.peerName = d.from_name;
   if (d.from_avatar !== undefined) currentCall.peerAvatar = d.from_avatar;
   $("outgoingCall").classList.add("hidden");
-  try {
-    localStream = await acquireLocalMedia(currentCall.mode);
-  } catch (e) {
-    toast("Mikrofon/kamera ruxsati berilmadi");
-    sendWS({ type: "call_end", chat_id: currentCall.chatId, call_id: currentCall.id });
-    stopCallUI();
-    return;
+  if (!localStream) {
+    try {
+      localStream = await acquireLocalMedia(currentCall.mode);
+    } catch (e) {
+      toast("Mikrofon/kamera ruxsati berilmadi");
+      sendWS({ type: "call_end", chat_id: currentCall.chatId, call_id: currentCall.id });
+      stopCallUI();
+      return;
+    }
   }
   showActiveCall();
   await createOffer();
 }
 async function createPeer() {
   if (pc) return pc;
-  pc = new RTCPeerConnection(STUN);
+  const cfg = await loadRtcConfig();
+  if (pc) return pc;
+  pc = new RTCPeerConnection(cfg);
   pc.onicecandidate = e => {
     if (e.candidate && currentCall) {
       sendWS({ type: "rtc_ice", chat_id: currentCall.chatId, call_id: currentCall.id, candidate: e.candidate.toJSON ? e.candidate.toJSON() : e.candidate });
     }
+  };
+  pc.onicecandidateerror = e => {
+    try { if (window.console) console.debug("[rtc] ICE candidate error", e && e.errorCode, e && e.errorText, e && e.url); } catch (er) {}
   };
   pc.ontrack = e => {
     const stream = e.streams && e.streams[0] ? e.streams[0] : new MediaStream([e.track]);
@@ -6649,19 +6734,30 @@ async function createPeer() {
     rv.play().catch(() => {});
     if (e.track.kind === "video") { try { e.track.contentHint = "motion"; } catch (er) {} }
     else { try { e.track.contentHint = "speech"; } catch (er) {} }
+    clearCallWatchdog();
   };
   pc.onconnectionstatechange = () => {
     const cs = pc && pc.connectionState;
-    if (cs === "failed") { setQualityLabel("low", "Uzildi"); tryRestartIce(); }
-    else if (cs === "connected") { if (!qualityInt) startQualityMonitor(); }
-    else if (cs === "disconnected") setQualityLabel("mid", "O‘rtacha");
+    if (cs === "failed") { setQualityLabel("low", "Uzildi"); tryRestartIce(true); }
+    else if (cs === "connected") {
+      clearCallWatchdog();
+      setQualityLabel("", "Yaxshi");
+      if (!qualityInt) startQualityMonitor();
+    } else if (cs === "disconnected") {
+      setQualityLabel("mid", "Qayta ulanmoqda...");
+      setTimeout(() => {
+        if (pc && (pc.connectionState === "disconnected" || pc.iceConnectionState === "disconnected")) tryRestartIce(true);
+      }, 2500);
+    }
   };
   pc.oniceconnectionstatechange = () => {
     const st = pc && pc.iceConnectionState;
-    if (st === "failed") { setQualityLabel("low", "Uzildi"); tryRestartIce(); }
+    if (st === "failed") { setQualityLabel("low", "Uzildi"); tryRestartIce(true); }
+    else if (st === "connected" || st === "completed") { clearCallWatchdog(); }
   };
   if (localStream) localStream.getTracks().forEach(t => pc.addTrack(t, localStream));
   await tuneSenders(pc);
+  startCallWatchdog();
   return pc;
 }
 async function createOffer() {
@@ -6749,6 +6845,7 @@ function showActiveCall() {
   updateToggleUI();
   startCallTimer();
   startQualityMonitor();
+  if (pc) startCallWatchdog();
 }
 function startCallTimer() {
   if (callTimerInt) return;
@@ -6758,11 +6855,14 @@ function startCallTimer() {
 function stopCallUI() {
   clearInterval(callTimerInt);
   callTimerInt = null;
+  clearCallWatchdog();
   stopOutgoingTone();
   stopIncomingRing();
   stopQualityMonitor();
   pendingIce = [];
   iceRestarts = 0;
+  callConnectTries = 0;
+  iceRestartAt = 0;
   if (pc) { try { pc.onicecandidate = null; pc.ontrack = null; pc.onconnectionstatechange = null; pc.oniceconnectionstatechange = null; pc.close(); } catch (e) {} pc = null; }
   if (localStream) { localStream.getTracks().forEach(t => { try { t.stop(); } catch (e) {} }); localStream = null; }
   const rv = $("remoteVideo"); if (rv) rv.srcObject = null;

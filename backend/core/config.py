@@ -50,6 +50,60 @@ MAX_GROUP_MEMBERS = 500
 TOKEN_TTL = 90 * 24 * 3600  # 90 kun
 RING_TIMEOUT = 35  # javob kutiladigan vaqt (soniya)
 
+# ---------------------------------------------------------------------------
+# WebRTC ICE (STUN/TURN)
+# ---------------------------------------------------------------------------
+# O'z TURN serveringiz bo'lsa Render Environment bo'limida quyidagilarni bering:
+#   TURN_URLS      — vergul bilan ajratilgan URL lar, masalan
+#                    turn:turn.example.com:3478?transport=udp,turns:turn.example.com:443?transport=tcp
+#   TURN_USERNAME  — TURN foydalanuvchi nomi
+#   TURN_CREDENTIAL— TURN paroli
+# Yoki ICE_SERVERS_JSON orqali to'liq ro'yxatni bering (JSON massiv).
+DEFAULT_ICE_SERVERS = [
+    {"urls": ["stun:stun.l.google.com:19302", "stun:stun1.l.google.com:19302"]},
+    {"urls": "stun:stun.cloudflare.com:3478"},
+    {"urls": "stun:global.stun.twilio.com:3478"},
+]
+# Hamjamiyatning bepul TURN relayi — tabiiy NAT (CGNAT) orqasidagi qo'ng'iroqlar
+# ham ulanishi uchun. Production uchun TURN_URLS env orqali o'z serveringizni qo'ying.
+PUBLIC_TURN_SERVER = {
+    "urls": [
+        "turn:turn.evan-brass.net:3478?transport=udp",
+        "turn:turn.evan-brass.net:3478?transport=tcp",
+        "turns:turn.evan-brass.net:443?transport=tcp",
+    ],
+    "username": "user",
+    "credential": "password",
+}
+
+
+def ice_servers() -> list:
+    """Frontend uchun ICE serverlar ro'yxatini yig'adi."""
+    import json as _json
+
+    raw_json = os.environ.get("ICE_SERVERS_JSON", "").strip()
+    if raw_json:
+        try:
+            parsed = _json.loads(raw_json)
+            if isinstance(parsed, list) and parsed:
+                return parsed
+        except Exception:
+            pass
+    servers = [dict(s) for s in DEFAULT_ICE_SERVERS]
+    urls = [u.strip() for u in os.environ.get("TURN_URLS", "").split(",") if u.strip()]
+    if urls:
+        server = {"urls": urls}
+        username = os.environ.get("TURN_USERNAME", "").strip()
+        credential = os.environ.get("TURN_CREDENTIAL", "").strip()
+        if username:
+            server["username"] = username
+        if credential:
+            server["credential"] = credential
+        servers.append(server)
+    elif os.environ.get("RTC_PUBLIC_TURN", "1").strip() not in ("0", "false", "False", "no"):
+        servers.append(dict(PUBLIC_TURN_SERVER))
+    return servers
+
 DEFAULT_SETTINGS = {
     "last_seen_visible": True,
     "read_receipts": True,

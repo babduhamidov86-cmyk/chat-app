@@ -84,9 +84,17 @@ async def dispatch(ws: WebSocket, user: dict, data: dict):
         await ws.send_json({"type": "pong", "time": now()})
         return
 
-    # WebSocket orqali spam/flood oldini olish (cheklovsiz raqam egasi bundan mustasno)
-    if not phone_unlimited(user.get("phone")) and not rate_allow("ws_op", uid, 120, 10):
-        return
+    # WebSocket orqali spam/flood oldini olish (cheklovsiz raqam egasi bundan mustasno).
+    # WebRTC signalizatsiyasi (ayniqsa ICE candidate lar) alohida, kengroq limit bilan yuriladi.
+    if not phone_unlimited(user.get("phone")):
+        if t in ("rtc_ice", "rtc_offer", "rtc_answer"):
+            if not rate_allow("ws_rtc", uid, 600, 10):
+                return
+        elif t in ("call", "call_accept", "call_reject", "call_end", "peer_state"):
+            if not rate_allow("ws_call", uid, 60, 10):
+                return
+        elif not rate_allow("ws_op", uid, 120, 10):
+            return
 
     cid = str(data.get("chat_id") or "")
 

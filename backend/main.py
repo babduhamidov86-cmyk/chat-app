@@ -36,6 +36,7 @@ def _build_routes():
     return [
         Route("/", uploads_router.index, methods=["GET"]),
         Route("/api/health", auth_router.health, methods=["GET"]),
+        Route("/api/rtc-config", auth_router.rtc_config, methods=["GET"]),
         Route("/api/auth/request_code", auth_router.auth_request_code, methods=["POST"]),
         Route("/api/auth/link_status", auth_router.auth_link_status, methods=["GET"]),
         Route("/api/auth/verify", auth_router.auth_verify, methods=["POST"]),
