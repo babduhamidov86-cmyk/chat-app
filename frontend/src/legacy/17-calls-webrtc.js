@@ -113,16 +113,31 @@ function stopIncomingRing() {
 /* ---------- media va sifat ---------- */
 async function acquireLocalMedia(mode) {
   if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) throw new Error("Media qo‘llab-quvvatlanmaydi");
-  const audio = {
+  const wantVideo = mode === "video";
+  const richAudio = {
     echoCancellation: true, noiseSuppression: true, autoGainControl: true,
     channelCount: 1, sampleRate: 48000, latency: 0.01
   };
-  let video = false;
-  if (mode === "video") {
-    video = { width: { ideal: 1280 }, height: { ideal: 720 }, frameRate: { ideal: 30, max: 30 }, facingMode: "user" };
+  const richVideo = { width: { ideal: 1280, max: 1920 }, height: { ideal: 720, max: 1080 }, frameRate: { ideal: 30, max: 30 }, facingMode: "user" };
+  let stream;
+  try {
+    stream = await navigator.mediaDevices.getUserMedia({ audio: richAudio, video: wantVideo ? richVideo : false });
+  } catch (e) {
+    // Qurilma ba'zi ideal constraint larni qo'llab-quvvatlamasa — oddiy sozlamalar bilan qayta urinamiz
+    const fatal = e && (e.name === "NotAllowedError" || e.name === "SecurityError" || e.name === "PermissionDeniedError");
+    if (fatal) throw e;
+    stream = await navigator.mediaDevices.getUserMedia({ audio: true, video: wantVideo });
   }
-  const stream = await navigator.mediaDevices.getUserMedia({ audio: audio, video: video });
-  stream.getAudioTracks().forEach(t => { try { t.contentHint = "speech"; } catch (e) {} });
+  // Audio trek har doim mavjud bo'lishini kafolatlaymiz (bir tomonlama ovoz muammosi oldini oladi)
+  if (!stream.getAudioTracks().length) {
+    try {
+      const a = await navigator.mediaDevices.getUserMedia({ audio: true });
+      a.getAudioTracks().forEach(t => stream.addTrack(t));
+    } catch (e) {}
+  }
+  stream.getAudioTracks().forEach(t => {
+    try { t.contentHint = "speech"; t.enabled = true; } catch (e) {}
+  });
   stream.getVideoTracks().forEach(t => { try { t.contentHint = "motion"; } catch (e) {} });
   return stream;
 }
@@ -142,7 +157,7 @@ async function tuneSenders(conn) {
       if (!params.encodings || !params.encodings.length) params.encodings = [{}];
       params.encodings.forEach(enc => {
         if (kind === "video") {
-          enc.maxBitrate = 2500000;
+          enc.maxBitrate = 3000000;
           enc.maxFramerate = 30;
           enc.scaleResolutionDownBy = 1;
         } else if (kind === "audio") {
@@ -350,6 +365,28 @@ async function onCallAccepted(d) {
   showActiveCall();
   await createOffer();
 }
+function playRemoteMedia() {
+  const rv = $("remoteVideo"), ra = $("remoteAudio");
+  if (rv) {
+    try { rv.muted = true; } catch (e) {}
+    const pv = rv.play();
+    if (pv && pv.catch) pv.catch(() => {});
+  }
+  if (ra && ra.srcObject) {
+    try { ra.muted = false; ra.volume = 1; } catch (e) {}
+    const pa = ra.play();
+    if (pa && pa.catch) pa.catch(() => {
+      // Mobil brauzer avtomatik oynatishni bloklasa — birinchi teginishda yoqamiz
+      toast("Ovozni yoqish uchun ekranga bosing");
+      const retry = () => {
+        try { const p2 = ra.play(); if (p2 && p2.catch) p2.catch(() => {}); } catch (e) {}
+        document.removeEventListener("pointerdown", retry, true);
+      };
+      document.addEventListener("pointerdown", retry, true);
+    });
+  }
+}
+
 async function createPeer() {
   if (pc) return pc;
   const cfg = await loadRtcConfig();
@@ -364,13 +401,20 @@ async function createPeer() {
     try { if (window.console) console.debug("[rtc] ICE candidate error", e && e.errorCode, e && e.errorText, e && e.url); } catch (er) {}
   };
   pc.ontrack = e => {
-    const stream = e.streams && e.streams[0] ? e.streams[0] : new MediaStream([e.track]);
-    remoteStream = stream;
-    const rv = $("remoteVideo");
-    rv.srcObject = stream;
-    rv.play().catch(() => {});
-    if (e.track.kind === "video") { try { e.track.contentHint = "motion"; } catch (er) {} }
-    else { try { e.track.contentHint = "speech"; } catch (er) {} }
+    // Har bir trekni yagona remoteStream ga qo'shamiz — video kelganda audio trek yo'qolmaydi
+    if (!remoteStream) remoteStream = new MediaStream();
+    if (e.streams && e.streams[0]) {
+      e.streams[0].getTracks().forEach(t => {
+        if (t && !remoteStream.getTracks().some(x => x.id === t.id)) remoteStream.addTrack(t);
+      });
+    }
+    if (e.track && !remoteStream.getTracks().some(x => x.id === e.track.id)) remoteStream.addTrack(e.track);
+    const rv = $("remoteVideo"), ra = $("remoteAudio");
+    if (rv) { rv.muted = true; rv.srcObject = remoteStream; }
+    if (ra) { ra.srcObject = remoteStream; }
+    playRemoteMedia();
+    if (e.track && e.track.kind === "video") { try { e.track.contentHint = "motion"; } catch (er) {} }
+    else if (e.track) { try { e.track.contentHint = "speech"; e.track.enabled = true; } catch (er) {} }
     clearCallWatchdog();
   };
   pc.onconnectionstatechange = () => {
@@ -470,6 +514,9 @@ function showActiveCall() {
   ac.classList.toggle("audio-mode", !isVideo);
   $("localVideo").srcObject = localStream;
   $("localVideo").play().catch(() => {});
+  const ra0 = $("remoteAudio"), rv0 = $("remoteVideo");
+  if (ra0) { ra0.srcObject = remoteStream || null; if (remoteStream) playRemoteMedia(); }
+  if (rv0) { rv0.muted = true; rv0.srcObject = remoteStream || null; }
   $("camCallBtn").style.display = isVideo ? "" : "none";
   $("callTopName").textContent = (currentCall && currentCall.peerName) || "Foydalanuvchi";
   $("callTimer").textContent = "00:00";
@@ -503,6 +550,7 @@ function stopCallUI() {
   if (pc) { try { pc.onicecandidate = null; pc.ontrack = null; pc.onconnectionstatechange = null; pc.oniceconnectionstatechange = null; pc.close(); } catch (e) {} pc = null; }
   if (localStream) { localStream.getTracks().forEach(t => { try { t.stop(); } catch (e) {} }); localStream = null; }
   const rv = $("remoteVideo"); if (rv) rv.srcObject = null;
+  const ra = $("remoteAudio"); if (ra) { try { ra.pause(); } catch (e) {} ra.srcObject = null; }
   const lv = $("localVideo"); if (lv) lv.srcObject = null;
   remoteStream = null;
   $("activeCall").classList.add("hidden");

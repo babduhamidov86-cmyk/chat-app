@@ -22,6 +22,7 @@
 .cc.toggle.off svg{fill:#111}
 #activeCall{position:fixed;inset:0;z-index:115;background:#05070f;display:flex;flex-direction:column;overflow:hidden}
 #remoteVideo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#05070f}
+#remoteAudio{position:absolute;left:0;top:0;width:1px;height:1px;opacity:0;pointer-events:none}
 #activeCall.audio-mode #remoteVideo{display:none}
 #audioRemoteAvatar{position:absolute;inset:0;display:none;align-items:center;justify-content:center;flex-direction:column;gap:16px;padding:20px;text-align:center;
   background:radial-gradient(700px 520px at 50% 28%,rgba(124,92,255,.3),transparent 65%),radial-gradient(520px 420px at 50% 100%,rgba(53,208,255,.16),transparent 65%),#05070f}
