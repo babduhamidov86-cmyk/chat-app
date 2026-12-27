@@ -6677,12 +6677,22 @@ async function createOffer() {
     endCall(true);
   }
 }
+function remoteSdp(d, fallbackType) {
+  const payload = d && d.sdp;
+  if (payload && typeof payload === "object" && typeof payload.sdp === "string") {
+    return { type: payload.type || fallbackType, sdp: payload.sdp };
+  }
+  if (typeof payload === "string") return { type: fallbackType, sdp: payload };
+  return null;
+}
 async function onRemoteOffer(d) {
   if (!currentCall) return;
   if (d.call_id && currentCall.id && d.call_id !== currentCall.id) return;
+  const sd = remoteSdp(d, "offer");
+  if (!sd) return;
   try {
     await createPeer();
-    await pc.setRemoteDescription({ type: "offer", sdp: d.sdp });
+    await pc.setRemoteDescription(sd);
     await flushIce();
     const answer = await pc.createAnswer();
     await pc.setLocalDescription(answer);
@@ -6696,8 +6706,10 @@ async function onRemoteOffer(d) {
 }
 async function onRemoteAnswer(d) {
   if (!pc) return;
+  const sd = remoteSdp(d, "answer");
+  if (!sd) return;
   try {
-    await pc.setRemoteDescription({ type: "answer", sdp: d.sdp });
+    await pc.setRemoteDescription(sd);
     await flushIce();
     await tuneSenders(pc);
     if (!qualityInt) startQualityMonitor();
