@@ -16,12 +16,12 @@ from ..core.security import (
     public_user, request_token, valid_phone,
 )
 from ..db import db_exec, db_one, now
-from ..services.bot import send_code_if_pending
+from ..services.bot import bot_running, send_code_if_pending
 from ..services.settings import record_login, user_settings
 
 
 async def health(request: Request):
-    return JSONResponse({"ok": True, "time": now(), "bot": config.BOT_USERNAME or "", "bot_ready": bool(config.BOT_TOKEN)})
+    return JSONResponse({"ok": True, "time": now(), "bot": config.BOT_USERNAME or "", "bot_ready": bool(config.BOT_TOKEN), "bot_running": bot_running()})
 
 
 async def auth_request_code(request: Request):

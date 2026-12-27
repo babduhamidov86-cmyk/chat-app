@@ -4,6 +4,8 @@
 `app` obyekti Starlette ASGI ilovasi bo'lib, uvicorn tomonidan ishga tushiriladi.
 Biznes-logika `backend/routers/*` va `backend/services/*` modullarida.
 """
+from contextlib import asynccontextmanager
+
 from starlette.applications import Starlette
 from starlette.routing import Mount, Route, WebSocketRoute
 from starlette.staticfiles import StaticFiles
@@ -20,6 +22,13 @@ from .routers import users as users_router
 from .routers import ws as ws_router
 
 __all__ = ["app", "create_app", "start_background_services"]
+
+
+@asynccontextmanager
+async def _lifespan(app):
+    """Har qanday ASGI server (uvicorn/gunicorn) ostida botni ishga tushiradi."""
+    start_background_services()
+    yield
 
 
 def _build_routes():
@@ -64,7 +73,7 @@ def create_app():
     """Yangi ASGI ilova yaratadi (testlarda ham ishlatish mumkin)."""
     run_migrations()
     cleanup_stale_calls()
-    return SecurityMiddleware(Starlette(routes=_build_routes()))
+    return SecurityMiddleware(Starlette(routes=_build_routes(), lifespan=_lifespan))
 
 
 # Ilova import paytida tayyorlanadi (migratsiyalar shu yerda qo'llanadi).

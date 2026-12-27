@@ -11,6 +11,10 @@ from ..core.security import normalize_phone, valid_phone
 from ..db import db_one, db_exec, now
 
 
+_bot_lock = threading.Lock()
+_bot_started = False
+
+
 CONTACT_KEYBOARD = {
     "keyboard": [[{"text": "📱 Telefon raqamni ulashish", "request_contact": True}]],
     "resize_keyboard": True,
@@ -156,15 +160,21 @@ def bot_loop() -> None:
 
 
 def start_bot() -> None:
-    if not config.BOT_TOKEN:
-        print("[bot] TELEGRAM_BOT_TOKEN o'rnatilmagan — Telegram orqali kod yuborib bo'lmaydi!")
-        print("[bot] Bot yarating: @BotFather → /newbot → tokenni muhit o'zgaruvchisiga qo'ying.")
-        return
-    try:
-        me = tg_call("getMe", timeout=8)
-        if me.get("ok") and me["result"].get("username"):
-            config.BOT_USERNAME = me["result"]["username"]
-    except Exception as e:
-        print(f"[bot] getMe xatosi: {safe_err(e)}")
-    t = threading.Thread(target=bot_loop, name="telegram-bot", daemon=True)
-    t.start()
+    global _bot_started
+    with _bot_lock:
+        if _bot_started:
+            return
+        if not config.BOT_TOKEN:
+            print("[bot] TELEGRAM_BOT_TOKEN o'rnatilmagan — Telegram orqali kod yuborib bo'lmaydi!")
+            print("[bot] Bot yarating: @BotFather → /newbot → tokenni muhit o'zgaruvchisiga qo'ying.")
+            return
+        try:
+            t = threading.Thread(target=bot_loop, name="telegram-bot", daemon=True)
+            t.start()
+            _bot_started = True
+        except Exception as e:
+            print(f"[bot] ishga tushmadi: {safe_err(e)}")
+
+
+def bot_running() -> bool:
+    return bool(_bot_started)
