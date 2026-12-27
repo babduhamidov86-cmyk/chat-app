@@ -70,7 +70,7 @@
 #callPip .pip-expand:hover .ico{transform:scale(var(--ico-scale-hover))}
 
 /* ---------- toast ---------- */
-#toast:not(.hidden), #toast.show{animation:toastPop var(--dur-mid) var(--ease-spring) both}
+#toast.show{animation:toastPop var(--dur-mid) var(--ease-spring) both}
 
 /* ---------- ikonlar: hover / active micro-interaction ---------- */
 button .ico,

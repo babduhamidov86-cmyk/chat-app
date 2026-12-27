@@ -252,10 +252,14 @@ async function boot() {
         bootRetryTimer = setTimeout(boot, 150);
         return;
       }
+      $("appScreen").classList.add("hidden");
+      $("authScreen").classList.remove("hidden");
       $("authErr").textContent = "Sessiya muddati tugagan. Qaytadan kiring.";
       return;
     }
     // tarmoq/server vaqtincha uzilgan — token saqlanadi, qayta urinamiz
+    $("appScreen").classList.add("hidden");
+    $("authScreen").classList.remove("hidden");
     $("authErr").textContent = "Serverga ulanmoqda...";
     clearTimeout(bootRetryTimer);
     bootRetryTimer = setTimeout(boot, 1500);

@@ -2371,7 +2371,7 @@ html[data-theme="light"] #msgMenu .mm-sheet{
 #callPip .pip-expand:hover .ico{transform:scale(var(--ico-scale-hover))}
 
 /* ---------- toast ---------- */
-#toast:not(.hidden), #toast.show{animation:toastPop var(--dur-mid) var(--ease-spring) both}
+#toast.show{animation:toastPop var(--dur-mid) var(--ease-spring) both}
 
 /* ---------- ikonlar: hover / active micro-interaction ---------- */
 button .ico,
@@ -4110,10 +4110,14 @@ async function boot() {
         bootRetryTimer = setTimeout(boot, 150);
         return;
       }
+      $("appScreen").classList.add("hidden");
+      $("authScreen").classList.remove("hidden");
       $("authErr").textContent = "Sessiya muddati tugagan. Qaytadan kiring.";
       return;
     }
     // tarmoq/server vaqtincha uzilgan — token saqlanadi, qayta urinamiz
+    $("appScreen").classList.add("hidden");
+    $("authScreen").classList.remove("hidden");
     $("authErr").textContent = "Serverga ulanmoqda...";
     clearTimeout(bootRetryTimer);
     bootRetryTimer = setTimeout(boot, 1500);
@@ -6343,6 +6347,8 @@ async function saveProfile() {
     if (!r.ok) throw new Error(data.detail || "Saqlashda xatolik");
     me = data.user;
     cacheUser(me);
+    syncCurrentAccount();
+    renderAccountButton();
     prog.querySelector("i").style.width = "100%";
     profileSetup = false;
     setTimeout(() => $("profileModal").classList.add("hidden"), 250);
@@ -9152,6 +9158,10 @@ logout = function () {
 /* ---------- ishga tushirish ---------- */
 initNewUI();
 hydrateIcons(document);
+if (token) {
+    $("authScreen").classList.add("hidden");
+    boot();
+}
 </script>
 </body>
 </html>

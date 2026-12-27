@@ -52,6 +52,8 @@ async function saveProfile() {
     if (!r.ok) throw new Error(data.detail || "Saqlashda xatolik");
     me = data.user;
     cacheUser(me);
+    syncCurrentAccount();
+    renderAccountButton();
     prog.querySelector("i").style.width = "100%";
     profileSetup = false;
     setTimeout(() => $("profileModal").classList.add("hidden"), 250);
