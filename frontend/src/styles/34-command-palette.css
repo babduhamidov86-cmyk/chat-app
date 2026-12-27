@@ -1,0 +1,25 @@
+/* ============ COMMAND PALETTE ============ */
+#cmdPalette{position:fixed;inset:0;z-index:165;display:flex;align-items:flex-start;justify-content:center;padding:11vh 16px 20px;background:rgba(3,6,14,.5);-webkit-backdrop-filter:blur(14px) saturate(140%);backdrop-filter:blur(14px) saturate(140%);animation:overlayIn .2s var(--ease-out) both}
+html[data-theme="light"] #cmdPalette{background:rgba(20,30,60,.28)}
+.cmd-box{width:min(620px,100%);max-height:72dvh;display:flex;flex-direction:column;border-radius:24px;overflow:hidden;background:var(--glass-strong);border:1px solid var(--line-2);box-shadow:var(--shadow-lg);-webkit-backdrop-filter:blur(30px) saturate(160%);backdrop-filter:blur(30px) saturate(160%);animation:cmdIn .32s var(--ease-snap) both}
+@keyframes cmdIn{from{opacity:0;transform:translateY(-14px) scale(.96)}to{opacity:1;transform:none}}
+.cmd-input-row{display:flex;align-items:center;gap:10px;padding:14px 16px;border-bottom:1px solid var(--line);flex:0 0 auto}
+.cmd-input-row > svg{width:20px;height:20px;fill:var(--accent-text);flex:0 0 auto}
+#cmdInput{flex:1;min-width:0;background:transparent;border:0;font-size:16.5px;font-weight:600;color:var(--ink);padding:4px 0}
+#cmdInput::placeholder{color:var(--dim)}
+.cmd-esc{font-size:10px;font-weight:800;letter-spacing:.05em;color:var(--dim);background:var(--input-bg);border:1px solid var(--line);border-radius:7px;padding:4px 7px;flex:0 0 auto}
+#cmdResults{flex:1;overflow-y:auto;padding:8px;min-height:80px;overscroll-behavior:contain}
+.cmd-group{font-size:10px;font-weight:800;letter-spacing:.13em;text-transform:uppercase;color:var(--dim);padding:10px 10px 6px}
+.cmd-item{display:flex;align-items:center;gap:11px;width:100%;padding:9px 10px;border-radius:13px;text-align:left;color:var(--ink-2);border:1px solid transparent;transition:background .14s ease,border-color .14s ease,transform .18s var(--ease-spring)}
+.cmd-item:hover,.cmd-item.sel{background:rgba(var(--accent-rgb),.13);border-color:rgba(var(--accent-rgb),.22);color:var(--ink)}
+.cmd-item:active{transform:scale(.985)}
+.cmd-item .ci-ico{width:36px;height:36px;border-radius:12px;display:flex;align-items:center;justify-content:center;background:var(--input-bg);border:1px solid var(--line);font-size:17px;flex:0 0 auto;overflow:hidden}
+.cmd-item .ci-ico img{width:100%;height:100%;object-fit:cover;display:block}
+.cmd-item .ci-ico svg{width:18px;height:18px;fill:var(--accent-text)}
+.cmd-item .ci-copy{flex:1;min-width:0}
+.cmd-item .ci-t{font-size:14px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cmd-item .ci-s{font-size:11.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:1px}
+.cmd-item .ci-k{font-size:10px;font-weight:750;color:var(--dim);background:var(--input-bg);border:1px solid var(--line);border-radius:6px;padding:2px 6px;flex:0 0 auto}
+.cmd-empty{text-align:center;padding:34px 18px;color:var(--muted);font-size:13px;line-height:1.6}
+.cmd-empty b{color:var(--ink-2)}
+

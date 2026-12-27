@@ -1,0 +1,6 @@
+/* ============ SIDEBAR RESIZER / QIDIRUV KBD ============ */
+.side-resizer{display:none}
+@media(min-width:821px){.side-resizer{display:block}}
+.search-kbd{display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;width:40px;height:40px;border-radius:12px;font-family:inherit;font-size:10px;font-weight:800;color:var(--dim);background:var(--input-bg);border:1px solid var(--line);transition:color .16s ease,border-color .16s ease,background .16s ease,transform .18s var(--ease-spring)}
+.search-kbd:hover{color:var(--accent-text);border-color:rgba(var(--accent-rgb),.4);background:var(--surface-2);transform:translateY(-1px)}
+@media(max-width:480px){.search-kbd{display:none}}

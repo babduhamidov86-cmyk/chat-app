@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#05070f">
+<meta name="color-scheme" content="dark">
+<title>Telegram</title>
+<style>
+/*__STYLES__*/
+</style>
+</head>
+<body>
+
+<!-- ==================== KOSMOS FONI ==================== -->
+<div class="cosmos" aria-hidden="true">
+  <span class="blob b1"></span>
+  <span class="blob b2"></span>
+  <span class="blob b3"></span>
+  <span class="blob b4"></span>
+  <span class="grid"></span>
+  <span class="stars"></span>
+  <span class="vignette"></span>
+</div>
+
+<!-- ==================== KIRISH ==================== -->
+<div id="authScreen">
+  <div class="auth-shell">
+    <div class="auth-kicker"><span class="ak-dot"></span>NEBULA · MAXFIY MESSENJER</div>
+    <div class="auth-card">
+      <div class="auth-shine" aria-hidden="true"></div>
+      <div class="auth-orbit" aria-hidden="true"></div>
+      <div class="auth-logo">
+        <span class="ico" data-ico="send"></span>
+      </div>
+      <h1>Telegram <span>NEBULA</span></h1>
+      <p class="auth-lead">Bir zumda, xavfsiz va hayratlanarli darajada silliq muloqot.</p>
+
+      <div id="phoneStep">
+        <p class="sub">Telefon raqamingizni kiriting — tasdiqlash kodi Telegram orqali yuboriladi.</p>
+        <div class="field-wrap">
+          <span class="ico" data-ico="phone"></span>
+          <input id="phoneInput" class="field" type="tel" inputmode="tel" placeholder="+998 90 123 45 67" autocomplete="tel">
+        </div>
+        <button id="requestCodeBtn" class="btn btn-hero" onclick="requestCode()">Kod olish</button>
+        <div id="authErr" class="err"></div>
+      </div>
+
+      <div id="codeStep" class="hidden">
+        <p class="sub">Tasdiqlash kodi <b id="phoneLabel"></b> raqamiga yuboriladi</p>
+        <div id="linkBlock" class="hidden">
+          <div class="info-box">
+            <b>1.</b> Telegram botni oching<br>
+            <b>2.</b> «<span class="ico" data-ico="smartphone"></span> Telefon raqamni ulashish» tugmasini bosing<br>
+            <b>3.</b> Kod Telegramingizga keladi
+          </div>
+          <a id="botLink" class="link-btn" target="_blank" rel="noopener">Telegram botni ochish</a>
+          <div id="linkStatus" class="link-status"></div>
+        </div>
+        <div id="codeHint" class="info-box hidden"></div>
+        <input id="codeInput" class="field code-input" type="tel" inputmode="numeric" maxlength="6" placeholder="••••••" autocomplete="one-time-code">
+        <div class="code-slots" id="codeSlots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <button id="verifyBtn" class="btn btn-hero" onclick="verifyCode()">Tasdiqlash</button>
+        <div id="verifyErr" class="err"></div>
+        <span class="step-back" onclick="backToPhone()"><span class="ico" data-ico="arrow-left"></span> Raqamni o‘zgartirish</span>
+      </div>
+      <button type="button" id="authCancelBtn" class="auth-cancel hidden" onclick="cancelAddAccount()"><span class="ico" data-ico="arrow-left"></span> Hisobga qaytish</button>
+    </div>
+    <div class="auth-feats">
+      <div class="feat"><span class="fi"><span class="ico" data-ico="zap"></span></span>Tezkor<small>Real-time</small></div>
+      <div class="feat"><span class="fi"><span class="ico" data-ico="shield-check"></span></span>Maxfiy<small>Himoyalangan</small></div>
+      <div class="feat"><span class="fi"><span class="ico" data-ico="sparkles"></span></span>Zamonaviy<small>Yangi avlod</small></div>
+    </div>
+    <div class="auth-foot">Shaxsiy serveringizda ishlaydi · ma’lumotlar sizda qoladi</div>
+  </div>
+</div>
+
+<!-- ==================== ILOVA ==================== -->
+<div id="appScreen" class="hidden">
+  <aside id="sidebar">
+    <div class="brand-row">
+      <div class="brand-mark" aria-hidden="true">
+        <span class="ico" data-ico="send"></span>
+      </div>
+      <div class="brand-copy">
+        <div class="brand-name">Telegram <span>NEBULA</span></div>
+        <div class="brand-sub">Maxfiy messenjer</div>
+      </div>
+      <button type="button" id="accountBtn" class="account-btn" onclick="openAccounts()" title="Akkauntlar" aria-label="Akkauntlar">
+        <img id="accountAvatar" alt="">
+        <span class="acc-dot"></span>
+      </button>
+      <div class="brand-status"><i></i><span>SECURE</span></div>
+    </div>
+
+    <div class="side-head">
+      <button class="side-menu-btn" onclick="toggleSideMenu()" title="Menyu" aria-label="Menyu">
+        <span class="ico" data-ico="menu"></span>
+      </button>
+      <div class="search-box">
+        <span class="ico" data-ico="search"></span>
+        <input id="searchInput" type="text" placeholder="Qidirish" autocomplete="off" aria-label="Qidirish">
+      </div>
+      <button type="button" class="search-kbd" onclick="openCmdPalette()" title="Tezkor qidiruv (Ctrl + K)" aria-label="Tezkor qidiruv">Ctrl K</button>
+      <button class="side-plus-btn" id="newGroupBtn" onclick="openGroupCreate()" title="Yangi guruh yaratish" aria-label="Yangi guruh">
+        <span class="ico" data-ico="user-plus"></span>
+      </button>
+      <div id="sideMenu" class="hidden">
+        <button id="savedMenuBtn" onclick="openSavedMessages()">
+          <span class="ico" data-ico="bookmark"></span>
+          Saqlangan xabarlar
+        </button>
+        <button id="channelMenuBtn" onclick="openChannelCreate()">
+          <span class="ico" data-ico="megaphone"></span>
+          Yangi kanal
+        </button>
+        <button id="settingsMenuBtn" onclick="openSettings()">
+          <span class="ico" data-ico="settings"></span>
+          Sozlamalar
+        </button>
+        <button id="themeMenuBtn" onclick="toggleNightMode(); toggleSideMenu()">
+          <span class="ico" data-ico="moon"></span>
+          <span id="themeToggleLabel">Tungi rejim</span>
+        </button>
+        <button id="soundToggleBtn" onclick="toggleSound(); toggleSideMenu()">
+          <span class="ico" data-ico="volume-2"></span>
+          <span id="soundToggleLabel">Bildirishnoma ovozi: yoniq</span>
+        </button>
+        <button onclick="openProfile({setup:false}); toggleSideMenu()">
+          <span class="ico" data-ico="user"></span>
+          Profilni tahrirlash
+        </button>
+        <button class="danger" onclick="logout()">
+          <span class="ico" data-ico="log-out"></span>
+          Chiqish
+        </button>
+      </div>
+    </div>
+
+    <div class="side-tabs" id="sideTabs">
+      <button id="tabChats" class="active" onclick="switchSideTab('chats')">
+        <span class="ico" data-ico="message-circle"></span>Suhbatlar
+      </button>
+      <button id="tabContacts" onclick="switchSideTab('contacts')">
+        <span class="ico" data-ico="users"></span>Kontaktlar<span id="contactsTabCount"></span>
+      </button>
+    </div>
+    <div id="sectionBar" class="section-bar" aria-label="Suhbat bo‘limlari"></div>
+
+    <div id="contactsView" class="hidden">
+      <button class="add-contact-btn" onclick="openContactModal()"><span class="ico" data-ico="plus"></span> Kontakt qo‘shish</button>
+      <div id="contactList"></div>
+    </div>
+    <div id="chatList"></div>
+    <div id="searchResults" class="hidden"></div>
+    <div id="sideResizer" class="side-resizer" title="Panel kengligini o‘zgartirish" aria-hidden="true"></div>
+  </aside>
+
+  <main id="mainPane">
+    <div id="emptyPane">
+      <div class="empty-scene" aria-hidden="true">
+        <span class="es-orbit o1"></span>
+        <span class="es-orbit o2"></span>
+        <span class="es-orbit o3"></span>
+        <span class="es-pill p1" data-ico="message-circle"></span>
+        <span class="es-pill p2" data-ico="sparkles"></span>
+        <span class="es-pill p3" data-ico="lock"></span>
+        <span class="es-core"><span class="ico" data-ico="send"></span></span>
+      </div>
+      <div class="empty-eyebrow">NEBULA INTERFEYS</div>
+      <div class="empty-title">Suhbatni tanlang</div>
+      <div class="empty-sub">Yoki yuqoridagi qidiruv orqali yangi suhbat boshlang — kontaktlaringiz va guruhlaringiz shu yerda.</div>
+      <div class="empty-chips"><span><span class="ico" data-ico="zap"></span>Tezkor</span><span><span class="ico" data-ico="lock"></span>Maxfiy</span><span><span class="ico" data-ico="sparkles"></span>Animatsiyali</span></div>
+    </div>
+
+    <section id="chatPane" class="hidden">
+      <header id="chatHeader">
+        <button id="backBtn" onclick="closeChatMobile()" aria-label="Orqaga" title="Orqaga">
+          <span class="ico" data-ico="arrow-left"></span>
+        </button>
+        <div class="avatar-wrap">
+          <img id="chatAvatar" class="avatar" alt="">
+          <span id="chatOnlineDot" class="online-dot hidden"></span>
+        </div>
+        <div class="chat-peer" onclick="openPeerProfile()">
+          <div id="chatName" class="chat-peer-name"></div>
+          <div id="chatStatus" class="chat-peer-status"></div>
+        </div>
+        <div class="head-actions">
+          <button class="icon-btn" id="addContactHeaderBtn" onclick="addCurrentPeerContact()" title="Kontaktga qo‘shish" aria-label="Kontaktga qo‘shish">
+            <span class="ico" data-ico="user-plus"></span>
+          </button>
+          <button class="icon-btn hidden" id="groupInfoBtn" onclick="openGroupInfo()" title="Guruh ma’lumoti" aria-label="Guruh ma’lumoti">
+            <span class="ico" data-ico="users"></span>
+          </button>
+          <button class="icon-btn" id="chatSearchBtn" onclick="toggleChatSearch()" title="Chat ichida qidiruv" aria-label="Chat ichida qidiruv">
+            <span class="ico" data-ico="search"></span>
+          </button>
+          <button class="icon-btn" id="infoPanelBtn" onclick="toggleInfoPanel()" title="Ma’lumot paneli" aria-label="Ma’lumot paneli">
+            <span class="ico" data-ico="info"></span>
+          </button>
+          <button class="icon-btn call-audio private-only" onclick="startCall('audio')" title="Ovozli qo‘ng‘iroq" aria-label="Ovozli qo‘ng‘iroq">
+            <span class="ico" data-ico="phone"></span>
+          </button>
+          <button class="icon-btn call-video private-only" onclick="startCall('video')" title="Video qo‘ng‘iroq" aria-label="Video qo‘ng‘iroq">
+            <span class="ico" data-ico="video"></span>
+          </button>
+        </div>
+      </header>
+
+      <div id="pinsBar" class="pin-bar hidden" onclick="pinBarClick(event)">
+        <span class="pin-line"></span>
+        <div class="pin-body">
+          <div class="pin-title"><span class="ico" data-ico="pin"></span> Qadalgan xabar</div>
+          <div id="pinText" class="pin-text"></div>
+        </div>
+        <span id="pinCount" class="pin-count"></span>
+        <button class="pin-x" onclick="unpinCurrent(event)" title="Qadashdan olib tashlash" aria-label="Qadashdan olib tashlash" data-ico="x"></button>
+      </div>
+
+      <div id="chatSearchBar" class="chat-search-bar hidden">
+        <button class="cs-prev" onclick="chatSearchStep(-1)" title="Oldingi" aria-label="Oldingi" data-ico="chevron-right"></button>
+        <input id="chatSearchInput" type="text" placeholder="Suhbat ichidan qidirish..." autocomplete="off" aria-label="Suhbat ichidan qidirish">
+        <span id="chatSearchCount" class="cs-count"></span>
+        <button onclick="chatSearchStep(1)" title="Keyingi" aria-label="Keyingi" data-ico="chevron-right"></button>
+        <button onclick="closeChatSearch()" title="Yopish" aria-label="Yopish" data-ico="x"></button>
+      </div>
+
+      <main id="messages"></main>
+      <button id="scrollDownBtn" class="hidden" onclick="jumpToBottom()" title="Pastga" aria-label="Pastga">
+        <span class="ico" data-ico="chevron-down"></span>
+        <span id="scrollDownBadge"></span>
+      </button>
+
+      <div id="replyBar" class="hidden">
+        <span class="rb-line"></span>
+        <div class="rb-body">
+          <div id="replyTitle" class="rb-title"></div>
+          <div id="replyText" class="rb-text"></div>
+        </div>
+        <button class="rb-x" onclick="cancelReply()" title="Bekor qilish" aria-label="Bekor qilish" data-ico="x"></button>
+      </div>
+
+      <div id="editBar" class="hidden">
+        <span class="ico" data-ico="pencil"></span>
+        <span class="eb-text">Xabarni tahrirlash</span>
+        <button onclick="cancelEdit()">Bekor qilish</button>
+      </div>
+
+      <footer id="composer">
+        <div class="composer-dock">
+          <button class="circle-btn sm" id="emojiBtn" title="Emoji" aria-label="Emoji">
+            <span class="ico" data-ico="smile"></span>
+          </button>
+          <button class="circle-btn sm" id="attachBtn" title="Fayl yuborish" aria-label="Fayl yuborish">
+            <span class="ico" data-ico="paperclip"></span>
+          </button>
+          <textarea id="msgInput" rows="1" placeholder="Xabar yozing..." aria-label="Xabar"></textarea>
+          <button class="circle-btn" id="micBtn" title="Ovozli xabar" aria-label="Ovozli xabar">
+            <span class="ico" data-ico="mic"></span>
+          </button>
+          <button class="circle-btn" id="sendBtn" title="Yuborish" aria-label="Yuborish">
+            <span class="ico" data-ico="arrow-up"></span>
+          </button>
+        </div>
+        <input type="file" id="fileInput" class="hidden">
+        <div id="emojiPanel" class="hidden">
+          <div class="picker-tabs">
+            <button class="active" id="tabEmoji" onclick="switchPickerTab('emoji')"><span class="ico" data-ico="smile"></span> Emoji</button>
+            <button id="tabSticker" onclick="switchPickerTab('sticker')"><span class="ico" data-ico="sparkles"></span> Stikerlar</button>
+          </div>
+          <div class="emoji-grid" id="emojiGrid"></div>
+          <div class="sticker-grid hidden" id="stickerGrid"></div>
+        </div>
+        <div id="recBar" class="hidden">
+          <span class="rec-dot"></span>
+          <span id="recTime">00:00</span>
+          <button class="rec-act cancel" onclick="cancelRecording()">Bekor qilish</button>
+          <button class="rec-act ok" onclick="stopRecording(true)">Yuborish</button>
+        </div>
+      </footer>
+      <div id="channelReadonly" class="channel-readonly hidden"><span class="ico" data-ico="megaphone"></span> Kanal postlarini faqat kanal egasi yubora oladi</div>
+    </section>
+  </main>
+  <div id="infoBackdrop" onclick="closeInfoPanel()"></div>
+  <aside id="infoPanel" aria-label="Chat ma’lumotlari">
+    <div class="info-head">
+      <div class="info-tabs" role="tablist">
+        <button class="info-tab active" data-info-tab="info" onclick="setInfoTab('info')">Info</button>
+        <button class="info-tab" data-info-tab="media" onclick="setInfoTab('media')">Media</button>
+        <button class="info-tab" data-info-tab="search" onclick="setInfoTab('search')">Qidiruv</button>
+      </div>
+      <button class="info-close" onclick="closeInfoPanel()" aria-label="Panelni yopish" title="Yopish" data-ico="x"></button>
+    </div>
+    <div id="infoBody" class="info-body"></div>
+  </aside>
+</div>
+
+<!-- ==================== PROFIL ==================== -->
+<div id="profileModal" class="overlay hidden">
+  <div class="modal">
+    <h2 id="profileTitle">Profil</h2>
+    <div class="avatar-edit" onclick="document.getElementById('avatarInput').click()">
+      <img id="profileAvatar" class="avatar xl" alt="">
+      <span class="cam"><span class="ico" data-ico="camera"></span></span>
+    </div>
+    <input type="file" id="avatarInput" accept="image/*" class="hidden">
+    <input id="profileName" class="field" type="text" placeholder="Ismingiz" maxlength="40">
+    <div class="prog hidden" id="profileProg"><i></i></div>
+    <div class="m-actions" id="profileActions">
+      <button class="btn-cancel" id="profileCancelBtn" onclick="closeProfile()">Bekor</button>
+      <button class="btn-save" id="saveProfileBtn" onclick="saveProfile()">Saqlash</button>
+    </div>
+    <div id="profileError" class="err"></div>
+  </div>
+</div>
+
+<!-- ==================== LIGHTBOX ==================== -->
+<div id="lightbox" class="hidden" onclick="closeLightbox(event)">
+  <button class="close-lb" aria-label="Yopish" data-ico="x"></button>
+  <img id="lightboxImg" onclick="toggleZoom(event)" alt="">
+  <div class="lb-hint">Pastga tortib yoping · bosib kattalashtiring</div>
+</div>
+
+<!-- ==================== KIRUVCHI QO‘NG‘IROQ ==================== -->
+<div id="incomingCall" class="hidden">
+  <div class="call-avatar-wrap">
+    <span class="ring"></span><span class="ring ring2"></span>
+    <img id="incAvatar" class="avatar xl" alt="">
+  </div>
+  <div id="callTitle">Do‘stim</div>
+  <div id="callSub"></div>
+  <div class="call-actions">
+    <button class="call-btn" onclick="rejectCall()">
+      <span class="cc reject"><span class="ico" data-ico="phone-off"></span></span>
+      <span>Rad etish</span>
+    </button>
+    <button class="call-btn" onclick="acceptCall()">
+      <span class="cc accept"><span class="ico" data-ico="phone"></span></span>
+      <span>Qabul qilish</span>
+    </button>
+  </div>
+</div>
+
+<!-- ==================== CHIQUVCHI QO‘NG‘IROQ ==================== -->
+<div id="outgoingCall" class="hidden">
+  <div class="call-avatar-wrap">
+    <span class="ring"></span><span class="ring ring2"></span>
+    <img id="outAvatar" class="avatar xl" alt="">
+  </div>
+  <div id="outTitle">Do‘stim</div>
+  <div id="outSub">Chaqirilmoqda...</div>
+  <div class="call-actions">
+    <button class="call-btn" onclick="endCall(true)">
+      <span class="cc hangup"><span class="ico" data-ico="phone-off"></span></span>
+      <span>Bekor qilish</span>
+    </button>
+  </div>
+</div>
+
+<!-- ==================== FAOL QO‘NG‘IROQ ==================== -->
+<div id="activeCall" class="hidden">
+  <video id="remoteVideo" autoplay playsinline></video>
+  <div id="audioRemoteAvatar">
+    <img id="acRemoteAvatar" class="avatar xl" alt="">
+    <div id="acRemoteName"></div>
+  </div>
+  <video id="localVideo" autoplay playsinline muted></video>
+  <div id="callTop">
+    <div id="callTopName">Do‘stim</div>
+    <div id="callTimer">00:00</div>
+    <div id="callQuality" class="hidden"><i></i><span>Aloqa sifati: A’lo</span></div>
+    <div id="peerCallState"></div>
+    <div id="speakingBadge" class="speaking-badge"></div>
+  </div>
+  <div id="callControls">
+    <button class="call-btn" onclick="toggleMic()">
+      <span class="cc toggle" id="micToggle"><span class="ico" data-ico="mic"></span></span>
+      <span id="micLabel">Mikrofon</span>
+    </button>
+    <button class="call-btn" id="camCallBtn" onclick="toggleCam()">
+      <span class="cc toggle" id="camToggle"><span class="ico" data-ico="video"></span></span>
+      <span>Kamera</span>
+    </button>
+    <button class="call-btn" id="callMinBtn" onclick="toggleCallPiP(true, event)">
+      <span class="cc toggle"><span class="ico" data-ico="minus"></span></span>
+      <span>Kichraytirish</span>
+    </button>
+    <button class="call-btn" onclick="endCall(true)">
+      <span class="cc hangup"><span class="ico" data-ico="phone-off"></span></span>
+      <span>Uzish</span>
+    </button>
+  </div>
+</div>
+<div id="callPip" onclick="toggleCallPiP(false, event)" role="button" aria-label="Qo‘ng‘iroqni tiklash">
+  <video id="pipVideo" class="pip-video" autoplay playsinline muted></video>
+  <div class="pip-audio-bg"><img id="pipAvatar" class="pip-avatar" alt=""></div>
+  <div class="pip-shade"></div>
+  <div class="pip-info">
+    <div id="pipName" class="pip-name"></div>
+    <div class="pip-sub"><i class="pip-dot"></i><span id="pipTimer">00:00</span><span id="pipState"></span></div>
+  </div>
+  <button class="pip-expand" type="button" onclick="toggleCallPiP(false, event)" aria-label="Kattalashtirish" title="Kattalashtirish" data-ico="maximize"></button>
+</div>
+
+<!-- ==================== AKKAUNTLAR ==================== -->
+<div id="accountsModal" class="overlay hidden" onclick="accountsBackdrop(event)">
+  <div class="modal accounts-modal">
+    <button class="modal-x" onclick="closeAccounts()" aria-label="Yopish" data-ico="x"></button>
+    <h2>Akkauntlar</h2>
+    <p class="accounts-sub">Bir vaqtda 3 tagacha akkauntni saqlang va ular o‘rtasida tez almashing.</p>
+    <div id="accountsList" class="accounts-list"></div>
+    <button type="button" id="addAccountBtn" class="acc-add" onclick="startAddAccount()"><span class="ico" data-ico="plus"></span> Yangi akkaunt qo‘shish</button>
+    <div class="acc-note">Kirish tarixi va faol qurilma «Sozlamalar» bo‘limidagi «Qurilmalar» tabida ko‘rinadi.</div>
+  </div>
+</div>
+
+<!-- ==================== SOZLAMALAR ==================== -->
+<div id="settingsModal" class="overlay hidden" onclick="settingsBackdrop(event)">
+  <div class="modal settings-modal">
+    <button class="modal-x" onclick="closeSettings()" aria-label="Yopish" data-ico="x"></button>
+    <div class="settings-head"><h2>Sozlamalar</h2></div>
+    <div class="set-tabs" id="setTabs">
+      <button class="active" data-set="privacy" onclick="switchSettingsTab('privacy')"><span class="ico" data-ico="shield-check"></span>Maxfiylik</button>
+      <button data-set="chat" onclick="switchSettingsTab('chat')"><span class="ico" data-ico="message-circle"></span>Chat</button>
+      <button data-set="sounds" onclick="switchSettingsTab('sounds')"><span class="ico" data-ico="bell"></span>Ovozlar</button>
+      <button data-set="data" onclick="switchSettingsTab('data')"><span class="ico" data-ico="database"></span>Ma’lumotlar</button>
+      <button data-set="folders" onclick="switchSettingsTab('folders')"><span class="ico" data-ico="folder"></span>Jildlar</button>
+      <button data-set="devices" onclick="switchSettingsTab('devices')"><span class="ico" data-ico="smartphone"></span>Qurilmalar</button>
+    </div>
+
+    <div id="setPane-privacy" class="set-pane active">
+      <label class="set-row"><div class="sr-body"><div class="sr-title">Oxirgi faollikni ko‘rsatish</div><div class="sr-sub">Kontaktlaringiz «oxirgi marta» vaqtini ko‘radi</div></div><input type="checkbox" id="setLastSeen" onchange="saveSetting('last_seen_visible', this.checked)"><i class="switch"></i></label>
+      <label class="set-row"><div class="sr-body"><div class="sr-title">O‘qilganlik belgilari</div><div class="sr-sub">O‘qilganda suhbatdoshga tasdiq belgisi yuboriladi</div></div><input type="checkbox" id="setReadReceipts" onchange="saveSetting('read_receipts', this.checked)"><i class="switch"></i></label>
+      <div class="set-label">Maxfiylik qoidalari</div>
+      <div class="set-info"><span class="ico" data-ico="lock"></span> Telefon raqamingiz begonalarga ko‘rinmaydi.<br><span class="ico" data-ico="users"></span> Foydalanuvchilar faqat kontaktlaringiz orqali topiladi.<br><span class="ico" data-ico="search"></span> Qidiruv natijalari faqat sizga ko‘rinadi.</div>
+    </div>
+
+    <div id="setPane-chat" class="set-pane">
+      <label class="set-row"><div class="sr-body"><div class="sr-title">Enter bilan yuborish</div><div class="sr-sub">Enter — yuborish, Shift+Enter — yangi qator</div></div><input type="checkbox" id="setEnterSend" onchange="saveSetting('enter_send', this.checked)"><i class="switch"></i></label>
+      <label class="set-row"><div class="sr-body"><div class="sr-title">Animatsiyalar</div><div class="sr-sub">Stiker va interfeys harakatlari</div></div><input type="checkbox" id="setAnimations" onchange="saveSetting('animations', this.checked)"><i class="switch"></i></label>
+      <label class="set-row"><div class="sr-body"><div class="sr-title">«Yozmoqda» ko‘rsatkichi</div><div class="sr-sub">Suhbatdoshga yozayotganingizni bildiradi</div></div><input type="checkbox" id="setTyping" onchange="saveSetting('typing_indicator', this.checked)"><i class="switch"></i></label>
+      <label class="set-row"><div class="sr-body"><div class="sr-title">Tungi rejim</div><div class="sr-sub">O‘chiq bo‘lsa — kunduzgi yorug‘ mavzu</div></div><input type="checkbox" id="setNightMode" onchange="toggleNightModeFromSettings(this.checked)"><i class="switch"></i></label>
+      <div class="set-label">Interfeys aksenti</div>
+      <div class="accent-picker" id="accentPicker" role="radiogroup" aria-label="Aksent rangi">
+        <button type="button" class="accent-swatch" data-accent="" onclick="setAccent('')" title="Binafsha" aria-label="Binafsha" style="background:linear-gradient(135deg,#7c6cff,#45b6ff)"></button>
+        <button type="button" class="accent-swatch" data-accent="ocean" onclick="setAccent('ocean')" title="Okean" aria-label="Okean" style="background:linear-gradient(135deg,#1f95ff,#22c9e0)"></button>
+        <button type="button" class="accent-swatch" data-accent="emerald" onclick="setAccent('emerald')" title="Zumrad" aria-label="Zumrad" style="background:linear-gradient(135deg,#18b98a,#3aa8ff)"></button>
+        <button type="button" class="accent-swatch" data-accent="sunset" onclick="setAccent('sunset')" title="Shafaq" aria-label="Shafaq" style="background:linear-gradient(135deg,#ff7a45,#ff4f8b)"></button>
+        <button type="button" class="accent-swatch" data-accent="rose" onclick="setAccent('rose')" title="Atirgul" aria-label="Atirgul" style="background:linear-gradient(135deg,#f4569b,#9b7bff)"></button>
+        <button type="button" class="accent-swatch" data-accent="amber" onclick="setAccent('amber')" title="Qahrabo" aria-label="Qahrabo" style="background:linear-gradient(135deg,#f5a524,#ff6b4a)"></button>
+        <span class="accent-label" id="accentLabel">Binafsha</span>
+      </div>
+    </div>
+
+    <div id="setPane-sounds" class="set-pane">
+      <label class="set-row"><div class="sr-body"><div class="sr-title">Bildirishnoma ovozi</div><div class="sr-sub">Yangi xabar kelganda ovozli signal</div></div><input type="checkbox" id="setSoundOn" onchange="toggleSoundFromSettings(this.checked)"><i class="switch"></i></label>
+      <div class="set-label">Signal turi</div>
+      <select id="setSoundKind" class="set-select" onchange="saveSetting('sound_kind', this.value); previewSound()">
+        <option value="aurora">Aurora — yumshoq ikki ohang</option>
+        <option value="chime">Chime — qo‘ng‘iroqcha</option>
+        <option value="pop">Pop — qisqa «pop»</option>
+        <option value="cosmic">Cosmic — kosmik uchlik</option>
+      </select>
+      <div class="set-label">Ovoz balandligi</div>
+      <div class="set-range">
+        <input type="range" id="setVolume" min="0" max="100" value="70" oninput="setSoundVolume(this.value)" onchange="saveSetting('sound_volume', Number(this.value) / 100)">
+        <span id="setVolumeVal">70%</span>
+      </div>
+      <div class="set-btn-row"><button type="button" class="set-btn primary" onclick="previewSound()"><span class="ico" data-ico="play"></span> Ovozni sinash</button></div>
+    </div>
+
+    <div id="setPane-data" class="set-pane">
+      <div class="set-info" id="storageInfo">Xotira hisoblanmoqda...</div>
+      <div class="set-btn-row">
+        <button type="button" class="set-btn" onclick="clearDraftsNow()"><span class="ico" data-ico="trash"></span> Qoralamalarni tozalash</button>
+        <button type="button" class="set-btn" onclick="clearAppCache()"><span class="ico" data-ico="refresh-ccw"></span> Keshni tozalash</button>
+        <button type="button" class="set-btn" onclick="refreshStorageInfo()"><span class="ico" data-ico="refresh-cw"></span> Xotirani yangilash</button>
+      </div>
+      <div class="set-label">Media fayllar</div>
+      <div class="set-info">Rasm, video va ovozli xabarlar serverda xavfsiz saqlanadi (har biri 100 MB gacha). Qurilmadagi vaqtinchalik nusxalar «Keshni tozalash» orqali olib tashlanadi.</div>
+    </div>
+
+    <div id="setPane-folders" class="set-pane">
+      <div class="set-info"><span class="ico" data-ico="folder"></span> Chat jildlari — suhbatlarni turlari bo‘yicha tez filtrlaydigan shaxsiy bo‘limlaringiz. Ular yon panelning yuqori qismida chiqadi.</div>
+      <div id="foldersList"></div>
+      <div class="folder-add">
+        <input id="folderNameInput" class="set-input" type="text" maxlength="24" placeholder="Jild nomi" autocomplete="off">
+        <select id="folderTypeSelect" class="set-select">
+          <option value="all">Barchasi</option>
+          <option value="private">Shaxsiy</option>
+          <option value="group">Guruhlar</option>
+          <option value="channel">Kanallar</option>
+          <option value="saved">Saqlangan</option>
+        </select>
+        <button type="button" class="set-btn primary" onclick="addFolder()"><span class="ico" data-ico="plus"></span> Qo‘shish</button>
+      </div>
+    </div>
+
+    <div id="setPane-devices" class="set-pane">
+      <div class="set-label">Hozirgi qurilma</div>
+      <div id="deviceCurrent" class="device-row"><div class="dv-ico" data-ico="smartphone"></div><div class="dv-body"><div class="dv-name">Yuklanmoqda...</div></div></div>
+      <div class="set-label">Kirish tarixi</div>
+      <div id="deviceHistory"></div>
+      <div class="set-btn-row">
+        <button type="button" class="set-btn" onclick="loadDevices()"><span class="ico" data-ico="refresh-cw"></span> Yangilash</button>
+        <button type="button" class="set-btn" onclick="clearDeviceHistory()"><span class="ico" data-ico="trash"></span> Tarixni tozalash</button>
+        <button type="button" class="set-btn danger" onclick="logout()"><span class="ico" data-ico="power"></span> Sessiyani tugatish</button>
+      </div>
+      <div class="set-info"><span class="ico" data-ico="info"></span> Xavfsizlik uchun bitta akkauntda bir vaqtda bitta faol sessiya ishlaydi — yangi qurilmadan kirish eskisini avtomatik chiqaradi.</div>
+    </div>
+  </div>
+</div>
+
+<div id="pushStack"></div>
+<div id="toast"></div>
+
+<!-- ==================== TEZKOR QIDIRUV (COMMAND PALETTE) ==================== -->
+<div id="cmdPalette" class="hidden" onclick="cmdBackdrop(event)" role="dialog" aria-modal="true" aria-label="Tezkor qidiruv">
+  <div class="cmd-box">
+    <div class="cmd-input-row">
+      <span class="ico" data-ico="search"></span>
+      <input id="cmdInput" type="text" placeholder="Suhbat, kontakt yoki buyruq qidiring..." autocomplete="off" spellcheck="false" oninput="renderCmdResults()" onkeydown="cmdKeydown(event)" aria-label="Tezkor qidiruv">
+      <span class="cmd-esc">ESC</span>
+    </div>
+    <div id="cmdResults" class="cmd-results"></div>
+  </div>
+</div>
+
+<!-- ==================== KONTAKT QO‘SHISH ==================== -->
+<div id="contactModal" class="overlay hidden" onclick="contactBackdrop(event)">
+  <div class="modal">
+    <h2>Kontakt qo‘shish</h2>
+    <p class="modal-lead">Foydalanuvchining telefon raqamini kiriting — kontaktlaringizga saqlanadi.</p>
+    <input id="contactPhone" class="field" type="tel" inputmode="tel" placeholder="+998 90 123 45 67" autocomplete="tel">
+    <div class="m-actions">
+      <button class="btn-cancel" onclick="closeContactModal()">Bekor</button>
+      <button class="btn-save" id="contactSaveBtn" onclick="addContactByPhone()">Qo‘shish</button>
+    </div>
+    <div id="contactErr" class="err"></div>
+  </div>
+</div>
+
+<!-- ==================== GURUH YARATISH ==================== -->
+<div id="groupCreateModal" class="overlay hidden" onclick="groupBackdrop(event, 'groupCreateModal')">
+  <div class="modal group-modal">
+    <button class="modal-x" onclick="closeGroupCreate()" aria-label="Yopish" data-ico="x"></button>
+    <h2 id="groupCreateTitle">Yangi guruh</h2>
+    <div class="group-orb" id="groupCreateOrb"><span class="ico" data-ico="users"></span></div>
+    <input id="groupNameInput" class="field" type="text" placeholder="Guruh nomi" maxlength="60" autocomplete="off">
+    <input id="groupDescInput" class="field" type="text" placeholder="Tavsif (ixtiyoriy)" maxlength="200" autocomplete="off">
+    <div class="list-label left">Kontaktlardan qo‘shish <span id="groupPickCount"></span></div>
+    <div id="groupMemberPicker" class="member-picker"></div>
+    <div id="groupCreateErr" class="err"></div>
+    <div class="m-actions">
+      <button class="btn-cancel" onclick="closeGroupCreate()">Bekor</button>
+      <button class="btn-save" id="groupCreateBtn" onclick="createGroup()">Yaratish</button>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== GURUH MA'LUMOTI ==================== -->
+<div id="groupInfoModal" class="overlay hidden" onclick="groupBackdrop(event, 'groupInfoModal')">
+  <div class="modal group-modal info">
+    <button class="modal-x" onclick="closeGroupInfo()" aria-label="Yopish" data-ico="x"></button>
+    <div class="g-head">
+      <div id="groupInfoAvatar" class="g-avatar"></div>
+      <h2 id="groupInfoTitle">Guruh</h2>
+      <div id="groupInfoMeta" class="g-meta"></div>
+    </div>
+    <div class="g-actions">
+      <button class="g-act invite" onclick="showGroupInvite()"><span class="ico" data-ico="link"></span> Taklif havolasi</button>
+      <button class="g-act" id="groupAddMemberBtn" onclick="focusAddMember()"><span class="ico" data-ico="plus"></span> A’zo qo‘shish</button>
+      <button class="g-act danger" id="groupLeaveBtn" onclick="leaveGroup()">Chiqish</button>
+    </div>
+    <div id="groupInviteBox" class="g-invite hidden">
+      <input id="groupInviteLink" readonly onclick="this.select()">
+      <button class="btn small" onclick="copyGroupInvite()">Nusxalash</button>
+      <div class="g-invite-hint" id="groupInviteHint">Havolani istalgan odamga yuboring — u guruhga qo‘shiladi</div>
+    </div>
+    <div class="g-add-row" id="gAddRow">
+      <input id="groupAddPhone" type="tel" inputmode="tel" placeholder="Telefon raqam (+998...)" autocomplete="off">
+      <button class="g-add-btn" onclick="addMemberByPhone()">Qo‘shish</button>
+    </div>
+    <div id="groupContactPicks" class="member-picker compact"></div>
+    <div class="list-label left">A’zolar <span id="groupMembersCount"></span></div>
+    <div id="groupMembersList" class="group-members"></div>
+    <div id="groupInfoErr" class="err"></div>
+  </div>
+</div>
+
+<!-- ==================== XABAR AMALLARI MENYUSI ==================== -->
+<div id="msgMenu" class="hidden" onclick="msgMenuBackdrop(event)">
+  <div class="mm-sheet">
+    <div class="mm-reacts" id="mmReacts"></div>
+    <div class="mm-list" id="mmList"></div>
+  </div>
+</div>
+
+<!-- ==================== XABARNI UZATISH ==================== -->
+<div id="forwardModal" class="overlay hidden" onclick="forwardBackdrop(event)">
+  <div class="modal forward-modal">
+    <h2>Xabarni uzatish</h2>
+    <div id="forwardList" class="forward-list"></div>
+    <div class="m-actions"><button class="btn-cancel" onclick="closeForward()">Bekor qilish</button></div>
+  </div>
+</div>
+
+<!-- ==================== XABARNI O‘CHIRISH ==================== -->
+<div id="deleteModal" class="overlay hidden" onclick="deleteBackdrop(event)">
+  <div class="modal">
+    <h2>Xabarni o‘chirish</h2>
+    <div class="modal-choice" id="deleteChoices"></div>
+  </div>
+</div>
+
+
+<script>
+/*__SCRIPT__*/
+</script>
+</body>
+</html>

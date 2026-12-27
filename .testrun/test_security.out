@@ -1,0 +1,154 @@
+== 1. Token saqlash, expiry, legacy upgrade ==
+  ✔ DB da ochiq token saqlanmaydi
+  ✔ token sha256 hash ko'rinishida
+  ✔ token muddati ~90 kun
+  ✔ X-Token header bilan /api/me ishlaydi
+  ✔ API da URL query token qabul qilinmaydi
+  ✔ noto'g'ri token -> 401
+  ✔ tokensiz GET /api/chats -> 401
+  ✔ tokensiz GET /api/contacts -> 401
+  ✔ tokensiz POST /api/upload -> 401
+  ✔ tokensiz POST /api/chats/open -> 401
+  ✔ tokensiz POST /api/groups -> 401
+  ✔ legacy raw token bilan kirish ishlaydi
+  ✔ legacy token hashga o'tdi
+  ✔ legacy tokenga 90 kun expiry qo'yildi
+  ✔ legacy token keyingi so'rovlarda ham ishlaydi
+  ✔ muddati o'tgan token -> 401
+  ✔ muddati o'tgan token WS -> 4401
+== 2. Logout / qayta kirish revoke va WS yopilishi ==
+  ✔ WS ulanish va hello ishlaydi
+  ✔ logout 200
+  ✔ logoutdan keyin token 401
+  ✔ logout faol WS ni 4401 bilan yopadi
+  ✔ logout DB tokenni tozalaydi
+  ✔ logoutdan keyin WS 4401 bilan rad etiladi
+  ✔ qayta login muvaffaqiyatli
+  ✔ eski token qayta logindan keyin 401
+  ✔ yangi token ishlaydi, telefon bilan
+  ✔ qayta kirish eski WS ni 4401 bilan yopadi
+  ✔ qayta kirish eski tokenni bekor qildi
+== 3. OTP brute-force va qayta ishlatish ==
+  ✔ 5 marta xato kod 400 va urinishlar sanaladi
+  ✔ 5 xatodan keyin to'g'ri kod ham 429
+  ✔ DB da attempts=5
+  ✔ yangi kod bilan kirish 200
+  ✔ ishlatilgan kod qayta ishlamaydi
+== 4. Maxfiylik: qidiruv, kontakt, open_chat, telefon ==
+  ✔ kontaktsiz ism bo'yicha qidiruv bo'sh
+  ✔ kontaktsiz telefon bo'yicha qidiruv bo'sh
+  ✔ qisman telefon bo'yicha ham begona ko'rinmaydi
+  ✔ kontaktsiz open_chat -> 403
+  ✔ ro'yxatdan o'tmagan telefon -> 404
+  ✔ yo'q user_id kontakt -> 404
+  ✔ o'zini kontaktga qo'shib bo'lmaydi
+  ✔ B A ni kontaktga qo'shdi (javobda telefon bor)
+  ✔ B o'z kontaktini topadi, javobda telefon bor
+  ✔ A B ni hali ko'rmaydi (bir tomonlama)
+  ✔ A kontaktsiz B bilan chat ocholmaydi
+  ✔ A B ni telefon orqali kontaktga qo'shdi
+  ✔ kontakt saqlangach chat ochiladi
+  ✔ chat peer javobida telefon yo'q
+  ✔ /api/chats peer ida telefon yo'q
+  ✔ chat messages peer ida telefon yo'q
+  ✔ begona shaxsiy chat xabarlarini o'qiy olmaydi (403)
+  ✔ kontakt o'chirildi
+  ✔ kontakt o'chirilgach qidiruvda ko'rinmaydi
+  ✔ B kontaktlari ro'yxatida A qoldi
+== 5. Maxfiylik: WS hello/presence ==
+  ✔ 1-hello: onlayn ro'yxat bo'sh
+  ✔ 2-hello: 1 ni ko'rmaydi
+  ✔ 1 ga 2 ning presence eventi kelmadi
+  ✔ 2 1 ni kontaktga qo'shdi
+  ✔ 2-ning yangi hello'sida 1 onlayn ko'rinadi
+  ✔ 1 hali 2 ni ko'rmaydi (presence yo'q)
+  ✔ 3-hello: 1/2 ni ko'rmaydi
+  ✔ 2 3 ning dastlabki presence'ini olmadi
+  ✔ 2 3 ni kontaktga qo'shdi
+  ✔ 2 3 oflayn bo'lganini oldi
+  ✔ 1 3 ning presence'ini olmadi
+  ✔ 3-hello: 2 ni ko'rmaydi (3 kontakt qo'shmagan)
+  ✔ 3-hello: 1 ni ko'rmaydi
+  ✔ 2 3 onlayn bo'lganini oldi (2 ning kontaktida)
+  ✔ 1 3 onlayn bo'lganini olmadi
+  ✔ 3 2 ni kontaktga qo'shdi
+  ✔ 3-hello: endi 2 onlayn ko'rinadi
+  ✔ 3-hello: 1 hamon ko'rinmaydi
+== 6. Fayl endpoint: auth, traversal, MIME, XSS ==
+  ✔ txt fayl yuklandi
+  ✔ fayl tokensiz -> 401
+  ✔ fayl noto'g'ri token bilan -> 401
+  ✔ fayl to'g'ri token bilan ochiladi
+  ✔ txt Content-Disposition: attachment
+  ✔ fayl Content-Type text/plain
+  ✔ fayl nosniff + sandbox CSP
+  ✔ fayl Cache-Control private
+  ✔ fayl X-Token header bilan ham ochiladi
+  ✔ haqiqiy png yuklandi
+  ✔ png inline ochiladi (attachment yo'q)
+  ✔ soxta rasm (magic mos emas) rad etildi
+  ✔ xavfli fayl rad etildi: x.html (text/html)
+  ✔ xavfli fayl rad etildi: x.svg (image/svg+xml)
+  ✔ xavfli fayl rad etildi: x.js (application/javascript)
+  ✔ xavfli fayl rad etildi: x.php (application/x-httpd-php)
+  ✔ xavfli fayl rad etildi: x.exe (application/octet-stream)
+  ✔ xavfli fayl rad etildi: x.xhtml (application/xhtml+xml)
+  ✔ xavfli fayl rad etildi: x.html (image/png)
+  ✔ xavfli fayl rad etildi: x.svg (image/png)
+  ✔ xavfli fayl rad etildi: x.phtml (text/plain)
+  ✔ xavfli fayl rad etildi: x.wasm (application/wasm)
+  ✔ xavfli fayl rad etildi: x.jar (application/java-archive)
+  ✔ tokensiz upload -> 401
+  ✔ path traversalli fayl nomi xavfsiz uuid ga aylanadi
+  ✔ json fayl attachment + sandbox bilan
+  ✔ traversal bloklandi: /files/../server.py
+  ✔ traversal bloklandi: /files/avatars/../../server.py
+  ✔ traversal bloklandi: /files/%2e%2e/server.py
+  ✔ traversal bloklandi: /files/%2e%2e%2fserver.py
+  ✔ traversal bloklandi: /files/..%5cserver.py
+  ✔ traversal bloklandi: /files/%252e%252e/server.py
+  ✔ traversal bloklandi: /files/avatars/%2e%2e/%2e%2e/server.py
+  ✔ traversal bloklandi: /files//etc/passwd
+  ✔ traversal bloklandi: /files/..
+  ✔ profilga soxta rasm rad etildi
+  ✔ profilga svg rad etildi
+  ✔ profilga haqiqiy png qabul qilindi
+  ✔ avatar token bilan ochiladi
+== 7. So'rov hajmi, Origin/CSRF, headerlar, rate-limit ==
+  ✔ 100MB dan katta Content-Length -> 413
+  ✔ API ga 2MB Content-Length -> 413
+  ✔ chunked orqali 1MB dan oshgan so'rov -> 413
+  ✔ begona Origin bilan POST -> 403
+  ✔ begona Origin so'rovi bajarilmadi
+  ✔ o'z Origin bilan POST ishlaydi
+  ✔ o'z Origin bilan remove ishlaydi
+  ✔ bosh sahifa 200 HTML
+  ✔ CSP o'rnatilgan
+  ✔ X-Frame-Options DENY
+  ✔ X-Content-Type-Options nosniff
+  ✔ Referrer-Policy no-referrer
+  ✔ Permissions-Policy mavjud
+  ✔ COOP/CORP headerlari
+  ✔ index Cache-Control no-cache
+  ✔ Server header oshkor qilinmaydi
+  ✔ API javobida no-store
+  ✔ HTTPS orqasida HSTS header
+  ✔ HTTP da HSTS yo'q
+  ✔ begona Origin bilan WS rad etildi
+  ✔ to'g'ri Origin/header bilan WS ishlaydi
+  ✔ yaroqsiz token WS -> 4401
+  ✔ request_code: 8 ta so'rov o'tadi, 9-si 429
+  ✔ 429 Retry-After header bilan
+  ✔ server logda token yo'q
+  ✔ server logda OTP kodlar yo'q
+  ✔ print larda OTP/token/phone interpolatsiyasi yo'q
+  ✔ server.py da OTP kod logga yozilmaydi
+== 8. Frontend maxfiylik/xavfsizlik statik tekshiruvi ==
+  ✔ tashqi skript/rasm/CDN yo'q
+  ✔ xabarlar esc() orqali chiqariladi
+  ✔ fayl URL lariga token asset() orqali qo'shiladi
+  ✔ maxfiylik matni qidiruvda bor
+  ✔ WS 4401 sessiya tugashi bilan logout
+  ✔ localStorage token bootda 401/403 da tozalanadi
+
+NATIJA: 144 ta o'tdi, 0 ta yiqildi

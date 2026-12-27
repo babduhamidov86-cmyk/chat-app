@@ -1,0 +1,128 @@
+== 1. Guruh yaratish va ko'rinish ==
+  ✔ bo'sh nom bilan guruh yaratilmaydi
+  ✔ noto'g'ri member_ids -> 400
+  ✔ tokensiz guruh yaratilmaydi
+  ✔ guruh yaratildi
+  ✔ guruh id formati g:...
+  ✔ guruh nomi tozalandi
+  ✔ guruh tavsifi tozalandi
+  ✔ a'zolar soni 3 (dublikat/o'zi/yo'q hisoblanmadi)
+  ✔ egasi A
+  ✔ taklif tokeni mavjud
+  ✔ B chat_new oldi
+  ✔ C telefon orqali qo'shildi va chat_new oldi
+  ✔ D (a'zo emas) chat_new olmadi
+  ✔ A guruh ma'lumotini oladi
+  ✔ a'zolar A,B,C
+  ✔ a'zolarda telefon yo'q
+  ✔ B guruh ma'lumotini oladi
+  ✔ D guruh ma'lumotini olmaydi (403)
+  ✔ yo'q guruh -> 404
+  ✔ B suhbatlar ro'yxatida guruh bor
+  ✔ D suhbatlar ro'yxatida guruh yo'q
+== 2. Guruh xabarlari, unread, read, reply, typing ==
+  ✔ B guruh xabarini oldi
+  ✔ xabarda sender_name A
+  ✔ C guruh xabarini oldi
+  ✔ D guruh xabarini olmadi
+  ✔ B da guruh unread=1
+  ✔ C da guruh unread=1
+  ✔ A ga B ning read eventi keldi
+  ✔ B da o'qilgandan keyin unread=0
+  ✔ C da hamon unread=1
+  ✔ A xabari read_at oldi
+  ✔ B javobi A ga keldi, reply bilan
+  ✔ A typing eventini oldi
+== 3. A'zo qo'shish (cheklanmagan) ==
+  ✔ A D ni user_id orqali qo'shdi
+  ✔ D chat_new oldi
+  ✔ D tizim xabarini oldi
+  ✔ allaqachon a'zo -> 400
+  ✔ yo'q user_id -> 404
+  ✔ ro'yxatdan o'tmagan telefon -> 404
+  ✔ noto'g'ri telefon -> 400
+  ✔ bo'sh so'rov -> 400
+  ✔ E telefon orqali qo'shildi
+  ✔ E chat_new oldi
+  ✔ E ga tizim xabari keldi
+  ✔ D guruhga yoza oladi, sender_name bilan
+  ✔ oddiy a'zo B ham F ni qo'sha oladi
+  ✔ F chat_new oldi
+== 4. Taklif havolasi orqali qo'shilish ==
+  ✔ taklif tokeni olindi
+  ✔ noto'g'ri taklif -> 404
+  ✔ G taklif havolasi orqali qo'shildi
+  ✔ G chat_new oldi
+  ✔ G ga qo'shilganlik tizim xabari keldi
+  ✔ A ham G qo'shilgani haqida xabar oldi
+  ✔ G qayta qo'shilganda joined=False
+  ✔ a'zo F uchun joined=False
+  ✔ tokensiz join -> 401
+  ✔ guruhdosh G qidiruvda ko'rinmaydi (kontakt emas)
+  ✔ guruhdosh G telefoni qidiruvda ko'rinmaydi
+== 5. Tizim xabarlari himoyasi va a'zoni chiqarish ==
+  ✔ tizim xabari id si olindi
+  ✔ egasi bo'lmagan B a'zoni chiqara olmaydi (403)
+  ✔ egasi o'zini chiqara olmaydi (400)
+  ✔ a'zo bo'lmagan odamni chiqarish -> 404
+  ✔ egasi A D ni chiqardi
+  ✔ D chat_deleted (removed) oldi
+  ✔ chiqarilgan D tizim xabarini olmadi
+  ✔ B chiqarilganlik tizim xabarini oldi
+  ✔ D endi guruhga kira olmaydi
+  ✔ D endi guruh xabarlarini o'qiy olmaydi
+  ✔ D suhbatlarida guruh yo'q
+  ✔ guruhda endi 6 a'zo
+  ✔ chiqarilgan D WS orqali yoza olmadi
+  ✔ tizim xabariga reply biriktirilmaydi
+  ✔ tizim xabarini forward qilib bo'lmaydi
+  ✔ tizim xabariga reaksiya qo'yilmaydi
+  ✔ tizim xabari qadalmaydi
+  ✔ tizim xabari o'chirilmaydi
+  ✔ tizim xabari tahrirlanmaydi
+  ✔ tizim xabari saqlanib qoldi
+  ✔ tizim xabarida reaksiya yo'q
+== 6. Guruhni tahrirlash va qo'ng'iroq blok ==
+  ✔ egasi bo'lmagan B tahrirlay olmaydi (403)
+  ✔ bo'sh nomga tahrirlab bo'lmaydi (400)
+  ✔ egasi guruhni tahrirladi
+  ✔ B chat_updated oldi
+  ✔ guruhda qo'ng'iroq -> call_error
+  ✔ B ga guruh qo'ng'irog'i yetib bormadi
+  ✔ guruhda rtc_offer ham bloklangan
+== 7. Guruhdan chiqish, egalik o'tishi, bo'sh guruh ==
+  ✔ B guruhdan chiqdi
+  ✔ B chat_deleted (left) oldi
+  ✔ A B chiqqani haqida tizim xabari oldi
+  ✔ a'zo bo'lmagan B yana chiqolmaydi (403)
+  ✔ chiqqan B xabarlarni o'qiy olmaydi
+  ✔ G yangi guruh yaratdi
+  ✔ egasi G guruhdan chiqdi
+  ✔ G chat_deleted oldi
+  ✔ A yangi egasi bo'ldi
+  ✔ yangi egasi A guruhni tahrirlay oladi
+  ✔ chiqqan G guruhga kira olmaydi
+  ✔ H yakka guruh yaratdi
+  ✔ oxirgi a'zo chiqdi
+  ✔ H chat_deleted oldi
+  ✔ bo'sh guruh o'chirildi (404)
+  ✔ bo'sh guruh DB dan tozalandi
+== 8. Frontend guruh/stiker/animatsiya belgilari ==
+  ✔ guruh yaratish funksiyalari
+  ✔ guruh ma'lumoti
+  ✔ taklif havolasi
+  ✔ join token oqimi
+  ✔ chat_updated event
+  ✔ chat_deleted event
+  ✔ custom stikerlar
+  ✔ stiker tanlash
+  ✔ 8 ta animatsiyali stiker
+  ✔ stk animatsiya klasslari
+  ✔ stiker picker grid
+  ✔ ripple effekti
+  ✔ maxfiylik qidiruv CTA
+  ✔ tizim xabari menyusi bloklangan
+  ✔ logout revoke
+  ✔ private-only call tugmalari
+
+NATIJA: 118 ta o'tdi, 0 ta yiqildi

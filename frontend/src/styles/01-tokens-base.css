@@ -1,0 +1,25 @@
+:root{
+  --bg:#05070f; --bg-2:#090d1c; --void:#03050b;
+  --ink:#f3f5ff; --muted:#8b97c2; --dim:#6b77a2;
+  --line:rgba(255,255,255,.08); --line-2:rgba(255,255,255,.14);
+  --glass:rgba(16,21,42,.62); --glass-2:rgba(24,31,58,.66); --glass-3:rgba(33,42,76,.7);
+  --violet:#7c5cff; --iris:#a78bfa; --cyan:#35d0ff; --aqua:#4ff0d0; --pink:#ff5ca8;
+  --amber:#ffc861; --green:#3ee08f; --red:#ff5d73;
+  --accent:#7c5cff; --accent2:#5cc8ff;
+  --grad-brand:linear-gradient(120deg,#7c5cff 0%,#4a8dff 48%,#35d0d0 100%);
+  --grad-hot:linear-gradient(135deg,#ff5ca8,#ff7e5f);
+  --font:"SF Pro Display",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sans",sans-serif;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--font);font-size:15px;overflow:hidden;position:fixed;width:100%;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+button,input,textarea{font-family:inherit;font-size:inherit;color:inherit;outline:none}
+button{border:0;background:none;cursor:pointer;padding:0}
+.hidden{display:none !important}
+img{max-width:100%}
+::selection{background:rgba(124,92,255,.45);color:#fff}
+*::-webkit-scrollbar{width:5px;height:5px}
+*::-webkit-scrollbar-track{background:transparent}
+*::-webkit-scrollbar-thumb{background:rgba(140,155,210,.26);border-radius:8px}
+*::-webkit-scrollbar-thumb:hover{background:rgba(140,155,210,.45)}
+

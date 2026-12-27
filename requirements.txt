@@ -1,0 +1,4 @@
+# Backend (ASGI + WebSocket)
+starlette==1.11.2
+uvicorn==0.58.0
+websockets==17.4

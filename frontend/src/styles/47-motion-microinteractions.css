@@ -1,0 +1,189 @@
+/* ============================================================
+   47 — MOTION + MICRO-INTERACTIONS
+   Faqat transform va opacity; yagona easing cubic-bezier(0.22,1,0.36,1).
+   ============================================================ */
+
+/* ---------- keyframes: faqat transform / opacity ---------- */
+@keyframes smoothMsgIn{
+  from{opacity:0;transform:translate3d(0,10px,0) scale(.985)}
+  to{opacity:1;transform:translate3d(0,0,0) scale(1)}
+}
+@keyframes panelSlideIn{
+  from{opacity:0;transform:translate3d(0,8px,0) scale(.985)}
+  to{opacity:1;transform:translate3d(0,0,0) scale(1)}
+}
+@keyframes lightboxFadeIn{
+  from{opacity:0}
+  to{opacity:1}
+}
+@keyframes lightboxMediaIn{
+  from{opacity:0;transform:translate3d(0,10px,0) scale(.94)}
+  to{opacity:1;transform:translate3d(0,0,0) scale(1)}
+}
+@keyframes pipPopIn{
+  from{opacity:0;transform:translate3d(0,14px,0) scale(.94)}
+  to{opacity:1;transform:translate3d(0,0,0) scale(1)}
+}
+@keyframes toastPop{
+  from{opacity:0;transform:translate3d(0,12px,0) scale(.96)}
+  to{opacity:1;transform:translate3d(0,0,0) scale(1)}
+}
+@keyframes spinLoop{
+  to{transform:rotate(360deg)}
+}
+
+/* ---------- xabarlar chiqishi: sakrashsiz, silliq ---------- */
+#messages .msg-row{
+  animation:smoothMsgIn var(--dur-slow) var(--ease-spring) both;
+  will-change:transform,opacity;
+}
+#messages .msg-row.sending{opacity:.72}
+#messages .msg-row.failed .bubble{box-shadow:0 0 0 1px rgba(var(--red-rgb),.42),var(--shadow-sm)}
+.msg-row:active > .bubble{transform:translate3d(var(--swipe-x,0px),0,0) scale(.992)}
+
+/* ---------- reply / edit / rec bar: silliq ochilish ---------- */
+#replyBar, #editBar, #recBar{
+  transform-origin:top center;
+  will-change:transform,opacity;
+}
+#replyBar:not(.hidden), #editBar:not(.hidden), #recBar:not(.hidden){
+  animation:panelSlideIn var(--dur-mid) var(--ease-spring) both;
+}
+#replyBar .rb-x .ico, #editBar button .ico{
+  transition:transform var(--dur-mid) var(--ease-spring),color var(--dur-fast) ease;
+}
+#replyBar .rb-x:hover .ico, #editBar button:hover .ico{transform:scale(var(--ico-scale-hover)) rotate(8deg)}
+
+/* ---------- lightbox ---------- */
+#lightbox{
+  animation:lightboxFadeIn var(--dur-mid) var(--ease-spring) both;
+}
+#lightbox:not(.hidden) img{
+  animation:lightboxMediaIn var(--dur-slow) var(--ease-spring) both;
+}
+#lightbox .close-lb .ico{transition:transform var(--dur-mid) var(--ease-spring)}
+#lightbox .close-lb:hover .ico{transform:scale(var(--ico-scale-hover))}
+
+/* ---------- callPip / call kartalari ---------- */
+#callPip.show{animation:pipPopIn var(--dur-slow) var(--ease-spring) both}
+#callPip .pip-expand .ico{transition:transform var(--dur-mid) var(--ease-spring)}
+#callPip .pip-expand:hover .ico{transform:scale(var(--ico-scale-hover))}
+
+/* ---------- toast ---------- */
+#toast:not(.hidden), #toast.show{animation:toastPop var(--dur-mid) var(--ease-spring) both}
+
+/* ---------- ikonlar: hover / active micro-interaction ---------- */
+button .ico,
+[role="button"] .ico,
+.section-chip .ico,
+.info-action .ico,
+.chat-item .ico,
+.acc-item .ico,
+.cmd-item .ico,
+.folder-row .ico,
+.device-row .ico,
+.set-btn .ico,
+.picker-tabs .ico,
+.side-tabs .ico{
+  transition:transform var(--dur-mid) var(--ease-spring),color var(--dur-fast) ease,opacity var(--dur-fast) ease;
+}
+button:hover .ico,
+button:focus-visible .ico,
+[role="button"]:hover .ico,
+.section-chip:hover .ico,
+.section-chip.active .ico,
+.info-action:hover .ico,
+.chat-item:hover .ico,
+.acc-item:hover .ico,
+.cmd-item:hover .ico,
+.cmd-item.sel .ico,
+.folder-row button:hover .ico,
+.set-btn:hover .ico,
+.picker-tabs button:hover .ico,
+.side-tabs button:hover .ico{
+  transform:scale(var(--ico-scale-hover));
+}
+button:active .ico,
+[role="button"]:active .ico,
+.section-chip:active .ico,
+.info-action:active .ico,
+.set-btn:active .ico{
+  transform:scale(var(--ico-scale-active));
+}
+/* send tugmasi: mavjud 90deg burilish saqlanadi + hover/active scale */
+#sendBtn .ico, #sendBtn svg{transform:rotate(90deg)}
+#sendBtn:hover .ico, #sendBtn:hover svg{transform:rotate(90deg) scale(var(--ico-scale-hover))}
+#sendBtn:active .ico, #sendBtn:active svg{transform:rotate(90deg) scale(var(--ico-scale-active))}
+/* cs-prev mavjud burilish saqlanadi */
+.chat-search-bar button.cs-prev{transform:rotate(180deg)}
+
+/* ---------- umumiy tugma micro-interactions ---------- */
+.icon-btn, .circle-btn, .modal-x, .pin-x, .rb-x, .info-close, .contact-del, .gm-kick, .acc-x{
+  transition:transform var(--dur-mid) var(--ease-spring),background var(--dur-fast) ease,color var(--dur-fast) ease,border-color var(--dur-fast) ease;
+}
+.icon-btn:hover, .modal-x:hover, .pin-x:hover, .rb-x:hover, .info-close:hover, .contact-del:hover, .gm-kick:hover, .acc-x:hover{
+  transform:translateY(-1px);
+}
+.icon-btn:active, .circle-btn:active, .modal-x:active, .pin-x:active, .rb-x:active, .info-close:active, .contact-del:active, .gm-kick:active, .acc-x:active{
+  transform:scale(var(--ico-active-scale));
+}
+:root{
+  --ico-active-scale:.94;
+}
+
+/* ---------- uiConfirm (native confirm() o‘rniga) ---------- */
+.ui-confirm-overlay{
+  background:rgba(3,6,14,.58) !important;
+  -webkit-backdrop-filter:blur(14px) saturate(140%);
+  backdrop-filter:blur(14px) saturate(140%);
+  animation:lightboxFadeIn var(--dur-fast) var(--ease-spring) both;
+}
+html[data-theme="light"] .ui-confirm-overlay{background:rgba(20,30,60,.3) !important}
+.ui-confirm{
+  max-width:360px;
+  padding:var(--sp-6) var(--sp-5) var(--sp-5);
+  border-radius:var(--r-2xl);
+  animation:panelSlideIn var(--dur-mid) var(--ease-spring) both;
+}
+.ui-confirm .uc-ico{
+  width:56px;
+  height:56px;
+  margin:0 auto var(--sp-3);
+  border-radius:var(--r-lg);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:26px;
+  color:var(--accent-text);
+  background:rgba(var(--accent-rgb),.14);
+  border:1px solid rgba(var(--accent-rgb),.24);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.12);
+}
+.ui-confirm.danger .uc-ico{
+  color:var(--red);
+  background:rgba(var(--red-rgb),.13);
+  border-color:rgba(var(--red-rgb),.26);
+}
+.ui-confirm h2{margin:0 0 var(--sp-1);font-size:18px}
+.ui-confirm .modal-lead{margin:0 0 var(--sp-5)}
+.ui-confirm .m-actions{margin-top:0}
+.ui-confirm .btn-save.danger{
+  background:linear-gradient(135deg,#ff5c6c,#ff3d7a);
+  box-shadow:0 10px 24px rgba(var(--red-rgb),.34),inset 0 1px 0 rgba(255,255,255,.24);
+}
+.ui-confirm .btn-save.danger:hover{filter:brightness(1.07);transform:translateY(-1px)}
+
+/* ---------- reduced motion ---------- */
+@media(prefers-reduced-motion:reduce){
+  *, *::before, *::after{
+    animation-duration:.01ms !important;
+    animation-iteration-count:1 !important;
+    transition-duration:.01ms !important;
+    scroll-behavior:auto !important;
+  }
+}
+body.no-anim *, body.no-anim *::before, body.no-anim *::after{
+  animation:none !important;
+  transition:none !important;
+  scroll-behavior:auto !important;
+}

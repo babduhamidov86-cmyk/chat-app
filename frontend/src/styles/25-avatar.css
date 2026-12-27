@@ -1,0 +1,10 @@
+/* ============ AVATAR ============ */
+.avatar{width:48px;height:48px;border-radius:50%;object-fit:cover;background:linear-gradient(135deg,var(--surface-3),var(--surface));flex:0 0 auto;overflow:hidden;border:1px solid var(--line);transition:transform .2s var(--ease-spring),box-shadow .2s var(--ease-soft)}
+.avatar.lg{width:64px;height:64px}
+.avatar.xl{width:104px;height:104px}
+.avatar-wrap{position:relative;flex:0 0 auto;line-height:0}
+.online-dot{position:absolute;right:-1px;bottom:-1px;width:13px;height:13px;border-radius:50%;background:var(--green);border:2.5px solid var(--bg-panel);box-shadow:0 0 8px rgba(var(--green-rgb),.7)}
+.side-empty,.empty-chat{color:var(--muted);font-size:13.5px;text-align:center;line-height:1.7;padding:34px 22px;animation:fadeUp .32s var(--ease-out) both}
+.side-empty b{color:var(--ink-2)}
+.side-empty .spinner{display:inline-block}
+

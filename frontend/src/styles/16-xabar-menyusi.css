@@ -1,0 +1,21 @@
+/* ============ XABAR MENYUSI ============ */
+#msgMenu{position:fixed;inset:0;z-index:90;display:flex;align-items:flex-end;justify-content:center;background:rgba(3,5,14,.55);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);animation:overlayIn .16s ease}
+#msgMenu .mm-sheet{width:100%;max-width:480px;border-radius:28px 28px 0 0;overflow:hidden;padding-bottom:env(safe-area-inset-bottom);
+  background:linear-gradient(180deg,rgba(27,34,68,.985) 0%,rgba(12,17,42,.99) 100%);border:1px solid rgba(255,255,255,.1);border-bottom:0;
+  box-shadow:0 -24px 70px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.1);animation:sheetUp .24s cubic-bezier(.2,.9,.3,1.05)}
+.mm-reacts{display:flex;justify-content:space-around;gap:4px;padding:14px 10px 12px;border-bottom:1px solid rgba(255,255,255,.07)}
+.mm-reacts button{width:42px;height:42px;border-radius:15px;font-size:22px;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.05);transition:transform .14s,background .14s,box-shadow .14s}
+.mm-reacts button:hover{background:rgba(255,255,255,.1);transform:translateY(-2px)}
+.mm-reacts button:active{transform:scale(1.28)}
+.mm-reacts button.on{background:linear-gradient(135deg,rgba(124,92,255,.48),rgba(53,208,255,.3));border-color:rgba(160,170,255,.5);box-shadow:0 0 18px rgba(110,100,255,.35)}
+.mm-list{display:flex;flex-direction:column;padding:8px}
+.mm-list button{display:flex;align-items:center;gap:13px;padding:12px 14px;font-size:14.5px;font-weight:650;text-align:left;color:#e2e7ff;width:100%;border-radius:14px;transition:background .14s}
+.mm-list button:hover{background:rgba(255,255,255,.06)}
+.mm-list button svg{width:19px;height:19px;fill:#9aa6d1;flex:0 0 auto}
+.mm-list button.danger{color:#ff90a3}
+.mm-list button.danger svg{fill:#ff90a3}
+@media(min-width:821px){
+  #msgMenu{align-items:center}
+  #msgMenu .mm-sheet{border-radius:24px;border-bottom:1px solid rgba(255,255,255,.1);max-width:390px;animation:modalIn .2s ease}
+}
+

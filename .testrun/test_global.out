@@ -1,0 +1,65 @@
+== 1. Asosiy ==
+  ✔ GET / -> 200
+  ✔ Telegram UI sahifasi
+  ✔ health
+  ✔ bot tokenisiz request_code -> 503
+== 2. Ro'yxatdan o'tish (telefon + kod) ==
+  ✔ noto'g'ri kod -> 400
+  ✔ qisqa kod -> 400
+  ✔ Ali verify muvaffaqiyatli
+  ✔ kod qayta ishlatilmaydi
+  ✔ me (tokensiz ism)
+  ✔ profil ism saqlandi
+  ✔ kod yo'q -> 400
+  ✔ Vali ro'yxatdan o'tdi
+  ✔ 3-foydalanuvchi ham kiradi (global)
+== 3. Qidiruv ==
+  ✔ kontaktsiz begona qidiruvda ko'rinmaydi
+  ✔ kontaktsiz telefon qidiruvda ko'rinmaydi
+  ✔ Vali telefon orqali kontaktga qo'shildi
+  ✔ Hasan telefon orqali kontaktga qo'shildi
+  ✔ kontakt bo'lgach ism bo'yicha qidiruv
+  ✔ kontakt bo'lgach telefon bo'yicha qidiruv
+  ✔ o'zini qidiruvda ko'rmaydi
+== 4. Chat ochish ==
+  ✔ Ali-Vali chat ochildi
+  ✔ Vali chatlar ro'yxatida
+  ✔ begona chat xabarlari -> 403
+  ✔ o'zi bilan chat -> 400
+== 5. WebSocket + xabar + tahrirlash ==
+  ✔ Ali hello
+  ✔ Vali hello
+  ✔ presence online
+  ✔ Vali xabarni real-time oldi
+  ✔ Ali echo oldi
+  ✔ begona chatga xabar yozolmaydi
+  ✔ Vali tahrirlangan xabarni real-time oldi
+  ✔ Ali o'z tahririni tasdiq oldi
+  ✔ begona xabarni tahrirlab bo'lmaydi
+  ✔ tahrir SQLite'da saqlangan
+== 6. Fayllar (ovoz/rasm/video) ==
+  ✔ ovoz yuklandi
+  ✔ rasm yuklandi
+  ✔ video yuklandi
+  ✔ fayl URL token bilan ochiladi
+  ✔ fayl URL tokensiz 401
+  ✔ ovozli xabar relay
+  ✔ rasm xabari relay
+== 7. Qo'ng'iroq signalizatsiyasi ==
+  ✔ kiruvchi qo'ng'iroq
+  ✔ call_accept relay
+  ✔ offer relay
+  ✔ answer relay
+  ✔ ice relay
+  ✔ peer_state relay
+  ✔ call_end relay
+  ✔ oflayn foydalanuvchiga call_pending (gudok davom etadi)
+  ✔ kalon qaytganda jiringlash yetib boradi
+  ✔ chaqiruvchiga call_delivered yuboriladi
+  ✔ oflayn qo'ng'iroq qabul qilindi
+  ✔ qo'ng'iroq yakunlandi
+== 8. Profil avatar ==
+  ✔ avatar yuklandi
+  ✔ avatar URL token bilan ochiladi
+
+NATIJA: 55 ta o'tdi, 0 ta yiqildi

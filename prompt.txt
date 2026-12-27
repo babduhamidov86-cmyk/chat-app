@@ -1,0 +1,25 @@
+Menga Android Termux’da ishlaydigan, faqat 2 kishi (men va do‘stim) uchun mo‘ljallangan, Telegram uslubidagi shaxsiy real-time web messenjer yaratib ber. Hech qanday demo, mock yoki Firebase ishlatilmasin — hammasi 100% real va o‘zimning Termux serverimda ishlasin.
+
+Texnologiyalar:
+- Backend: Python, FastAPI, Uvicorn, WebSocket, SQLite (sqlite3)
+- Frontend: bitta index.html (HTML5, CSS3, Vanilla JavaScript)
+- Fayllar (rasm, video, ovozli xabar, profil rasmi): Termux ichidagi `uploads/` papkasiga saqlansin va FastAPI orqali uzatilsin.
+- Ovozli va video chaqiruv: WebRTC (STUN: stun:stun.l.google.com:19302), signalizatsiya (offer, answer, ice-candidate) WebSocket orqali o‘tsin.
+
+Talab qilinadigan funksiyalar:
+1. Kirish tizimi: oddiy login/ism va umumiy maxfiy xona kodi (masalan, faqat shu kodni bilgan 2 kishi kira olsin).
+2. Profilga rasm yuklash va ismni o‘zgartirish (SQLite’da saqlansin, ikkala tomonga ham ko‘rinsin).
+3. Matnli xabarlar (real-time, vaqti bilan, SQLite’da saqlansin, sahifa yangilanganda ham o‘chib ketmasin).
+4. Ovozli xabarlar (MediaRecorder API orqali mikrofon bilan yozish, serverga yuklash va chatda audio player bilan eshitish).
+5. Rasm va video yuborish (qurilmadan fayl tanlab yuborish, rasmlarni kattalashtirib ko‘rish imkoniyati).
+6. Ovozli chaqiruv va Video chaqiruv (kiruvchi qo‘ng‘iroq oynasi, qabul qilish/rad etish, mikrofonni o‘chirish/yoqish, kamerani o‘chirish/yoqish, aloqani uzish).
+
+Dizayn:
+- Mobil telefon ekrani uchun to‘liq moslashgan (responsive), Telegram Dark Mode uslubida toza va zamonaviy UI.
+- Barcha yozuvlar o‘zbek tilida bo‘lsin.
+
+Menga quyidagilarni to‘liq, qisqartirmasdan (`...` yoki `// qolgan kod` deb yozmasdan) ber:
+1. Termux’da kerakli kutubxonalarni o‘rnatish buyruqlari (`pkg` va `pip`).
+2. `server.py` faylining to‘liq kodi.
+3. `static/index.html` faylining to‘liq kodi.
+4. Serverni ishga tushirish va `cloudflared` (Cloudflare Tunnel) orqali HTTPS havola bilan internetga chiqarish buyruqlari.

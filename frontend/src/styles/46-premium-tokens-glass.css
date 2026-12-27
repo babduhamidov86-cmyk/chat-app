@@ -1,0 +1,205 @@
+/* ============================================================
+   46 — PREMIUM DESIGN TOKENS + GLASSMORPHISM
+   Barcha yangi ranglar, radiuslar, oraliqlar, soyalar, blur va
+   easing qiymatlari :root tokenlari orqali boshqariladi.
+   ============================================================ */
+:root{
+  /* --- icon tizimi --- */
+  --ico-size:1em;
+  --ico-size-sm:.875em;
+  --ico-size-lg:1.25em;
+  --ico-stroke:1.75;
+  --ico-scale-hover:1.1;
+  --ico-scale-active:.94;
+  --ico-color:currentColor;
+
+  /* --- radius shkalasi --- */
+  --r-xs:8px;
+  --r-sm:11px;
+  --r-md:14px;
+  --r-lg:18px;
+  --r-xl:22px;
+  --r-2xl:28px;
+  --r-pill:999px;
+
+  /* --- oraliq shkalasi --- */
+  --sp-1:4px;
+  --sp-2:8px;
+  --sp-3:12px;
+  --sp-4:16px;
+  --sp-5:20px;
+  --sp-6:24px;
+  --sp-8:32px;
+
+  /* --- harakat (motion) --- */
+  --ease-spring:cubic-bezier(0.22,1,0.36,1);
+  --ease-spin:cubic-bezier(0.45,0.05,0.55,0.95);
+  --dur-fast:160ms;
+  --dur-mid:260ms;
+  --dur-slow:380ms;
+
+  /* --- glassmorphism --- */
+  --glass-blur:18px;
+  --glass-saturate:150%;
+  --glass-bg:rgba(13,18,32,.62);
+  --glass-bg-strong:rgba(12,17,30,.78);
+  --glass-border:rgba(255,255,255,.12);
+  --glass-border-soft:rgba(255,255,255,.075);
+  --glass-highlight:inset 0 1px 0 rgba(255,255,255,.08);
+  --glass-shadow:0 18px 48px rgba(0,0,0,.42),inset 0 1px 0 rgba(255,255,255,.08);
+  --glass-shadow-stage:0 14px 38px rgba(0,0,0,.34),inset 0 1px 0 rgba(255,255,255,.07);
+
+  /* --- semantik ranglar (icon / hover / focus) --- */
+  --ico-muted:var(--muted);
+  --ico-dim:var(--dim);
+  --ico-accent:var(--accent-text);
+  --ico-hover-bg:rgba(255,255,255,.1);
+  --ico-active-scale:.94;
+  --surface-glass-hover:rgba(255,255,255,.09);
+
+  /* --- scrollbar --- */
+  --scroll-size:6px;
+  --scroll-size-thin:4px;
+  --scroll-track:transparent;
+  --scroll-thumb:var(--scroll-thumb-current,rgba(255,255,255,.16));
+  --scroll-thumb-hover:rgba(var(--accent-rgb),.55);
+}
+html[data-theme="light"]{
+  --glass-bg:rgba(255,255,255,.72);
+  --glass-bg-strong:rgba(255,255,255,.86);
+  --glass-border:rgba(15,23,40,.1);
+  --glass-border-soft:rgba(15,23,40,.07);
+  --glass-highlight:inset 0 1px 0 rgba(255,255,255,.7);
+  --glass-shadow:0 18px 44px rgba(30,50,95,.14),inset 0 1px 0 rgba(255,255,255,.65);
+  --glass-shadow-stage:0 12px 32px rgba(30,50,95,.12),inset 0 1px 0 rgba(255,255,255,.6);
+  --ico-hover-bg:rgba(15,23,40,.07);
+  --surface-glass-hover:rgba(15,23,40,.06);
+}
+
+/* ============ YAGONA SVG IKON USLUBI ============ */
+.ico{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  flex:0 0 auto;
+  color:var(--ico-color);
+  line-height:1;
+  vertical-align:middle;
+  transition:transform var(--dur-mid) var(--ease-spring),color var(--dur-fast) ease,opacity var(--dur-fast) ease;
+}
+.ico[data-ico-ready="1"]{display:inline-flex}
+svg.ico{display:inline-block;vertical-align:middle;overflow:visible}
+:where(svg.ico){
+  width:1em;
+  height:1em;
+  fill:none !important;
+  stroke:currentColor !important;
+  stroke-width:var(--ico-stroke) !important;
+  stroke-linecap:round !important;
+  stroke-linejoin:round !important;
+}
+:where(.ico) svg{
+  width:1em;
+  height:1em;
+  fill:none !important;
+  stroke:currentColor !important;
+  stroke-width:var(--ico-stroke) !important;
+  stroke-linecap:round !important;
+  stroke-linejoin:round !important;
+}
+/* eski fill-rang qoidalari o‘rniga stroke ranglari */
+.auth-logo svg.ico, .brand-mark svg.ico, .es-core svg.ico, .group-orb svg.ico,
+.v-play svg.ico, .media-play svg.ico, .avatar-edit .cam svg.ico, .call-btn .cc svg.ico{color:#fff}
+.cc.toggle.off svg.ico{color:#111}
+.field-wrap > svg.ico, .search-box > svg.ico{color:var(--ico-dim)}
+.cmd-input-row > svg.ico{color:var(--accent-text)}
+.picker-tabs button, .set-tabs button{display:inline-flex;align-items:center;justify-content:center;gap:5px}
+.empty-chips span{display:inline-flex;align-items:center;gap:4px}
+.field-wrap > .ico{
+  position:absolute;
+  left:15px;
+  top:50%;
+  width:18px;
+  height:18px;
+  font-size:18px;
+  transform:translateY(-50%);
+  color:var(--ico-dim);
+  pointer-events:none;
+  z-index:2;
+}
+.btn .ico, .set-btn .ico, .g-act .ico, .auth-cancel .ico, .step-back .ico{
+  margin-right:var(--sp-1);
+  vertical-align:-0.12em;
+}
+.ia-emoji .ico, .ic-ico .ico, .ie-ico .ico, .if-ico .ico, .dv-ico .ico, .fr-ico .ico, .sec-ico .ico{
+  width:1.15em;
+  height:1.15em;
+  stroke:currentColor;
+}
+.ia-emoji, .ic-ico, .ie-ico, .if-ico, .dv-ico, .fr-ico, .sec-ico{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  flex:0 0 auto;
+}
+
+/* ============ GLASSMORPHISM: HEADER / COMPOSER / MENYU / PiP ============ */
+#chatHeader,
+#chatPane.is-scrolled #chatHeader{
+  background:var(--glass-bg) !important;
+  border-bottom:1px solid var(--glass-border) !important;
+  box-shadow:var(--glass-shadow-stage) !important;
+  -webkit-backdrop-filter:blur(var(--glass-blur)) saturate(var(--glass-saturate));
+  backdrop-filter:blur(var(--glass-blur)) saturate(var(--glass-saturate));
+}
+#chatPane.is-scrolled #chatHeader{
+  background:var(--glass-bg-strong) !important;
+}
+#composer .composer-dock,
+.composer-dock{
+  background:var(--glass-bg-strong) !important;
+  border:1px solid var(--glass-border) !important;
+  box-shadow:var(--glass-shadow) !important;
+  -webkit-backdrop-filter:blur(var(--glass-blur)) saturate(var(--glass-saturate));
+  backdrop-filter:blur(var(--glass-blur)) saturate(var(--glass-saturate));
+}
+#msgMenu .mm-sheet{
+  background:var(--glass-bg-strong) !important;
+  border:1px solid var(--glass-border) !important;
+  box-shadow:var(--glass-shadow) !important;
+  -webkit-backdrop-filter:blur(var(--glass-blur)) saturate(var(--glass-saturate));
+  backdrop-filter:blur(var(--glass-blur)) saturate(var(--glass-saturate));
+}
+#callPip{
+  background:var(--glass-bg) !important;
+  border:1px solid var(--glass-border) !important;
+  box-shadow:var(--glass-shadow) !important;
+  -webkit-backdrop-filter:blur(var(--glass-blur)) saturate(var(--glass-saturate));
+  backdrop-filter:blur(var(--glass-blur)) saturate(var(--glass-saturate));
+}
+html[data-theme="light"] #chatHeader,
+html[data-theme="light"] #chatPane.is-scrolled #chatHeader{
+  background:var(--glass-bg) !important;
+  border-bottom-color:var(--glass-border) !important;
+}
+html[data-theme="light"] #composer .composer-dock,
+html[data-theme="light"] .composer-dock,
+html[data-theme="light"] #msgMenu .mm-sheet{
+  background:var(--glass-bg-strong) !important;
+  border-color:var(--glass-border) !important;
+}
+
+/* ============ CUSTOM SCROLLBAR ============ */
+*{
+  scrollbar-width:thin;
+  scrollbar-color:var(--scroll-thumb) var(--scroll-track);
+}
+*::-webkit-scrollbar{width:var(--scroll-size);height:var(--scroll-size)}
+*::-webkit-scrollbar-track{background:var(--scroll-track)}
+*::-webkit-scrollbar-thumb{
+  background:var(--scroll-thumb);
+  border-radius:var(--r-pill);
+  border:1px solid transparent;
+  background-clip:padding-box;
+}
+*::-webkit-scrollbar-thumb:hover{background:var(--scroll-thumb-hover);background-clip:padding-box}

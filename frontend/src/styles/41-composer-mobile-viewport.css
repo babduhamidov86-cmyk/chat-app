@@ -1,0 +1,30 @@
+/* ============ COMPOSER / MOBILE VIEWPORT ============ */
+#appScreen{transition:background .25s ease}
+@media(max-width:820px){
+  #appScreen{inset:0 0 auto 0;height:var(--vh,100dvh)}
+  #mainPane{position:absolute;inset:0;height:100%;width:100%;background:radial-gradient(800px 520px at 86% -10%,rgba(var(--accent-rgb),.17),transparent 62%),radial-gradient(640px 440px at 0% 105%,rgba(var(--accent-2-rgb),.12),transparent 62%),var(--bg-chat)}
+  #chatPane{height:100%;min-height:0}
+  #messages{overscroll-behavior:contain;scroll-padding-bottom:18px}
+  #composer{padding-left:max(8px,var(--safe-l));padding-right:max(8px,var(--safe-r));padding-bottom:calc(9px + var(--safe-b));background:linear-gradient(0deg,var(--bg-chat) 0%,color-mix(in srgb,var(--bg-chat) 86%,transparent) 72%,transparent 100%)}
+  .composer-dock{border-radius:24px}
+  #msgInput{font-size:16px;max-height:132px}
+  #emojiPanel{left:max(8px,var(--safe-l));right:max(8px,var(--safe-r));width:auto;bottom:calc(100% + 4px);max-height:min(340px,42dvh);border-radius:22px}
+  #channelReadonly{margin:0 max(10px,var(--safe-l)) calc(10px + var(--safe-b))}
+  #scrollDownBtn{bottom:calc(92px + var(--safe-b));right:max(12px,var(--safe-r))}
+  #replyBar,#editBar{margin-left:max(8px,var(--safe-l));margin-right:max(8px,var(--safe-r))}
+  #pinsBar.pin-bar,#chatSearchBar.chat-search-bar{margin-left:max(8px,var(--safe-l));margin-right:max(8px,var(--safe-r))}
+  #chatHeader{padding-left:max(6px,var(--safe-l));padding-right:max(6px,var(--safe-r));padding-top:calc(8px + var(--safe-t))}
+  .day-sep{top:6px}
+  #messages{padding-left:max(10px,var(--safe-l));padding-right:max(10px,var(--safe-r))}
+  #toast{bottom:calc(92px + var(--safe-b))}
+  #pushStack{top:calc(10px + var(--safe-t));right:max(10px,var(--safe-r))}
+}
+@media(max-width:390px){
+  .head-actions .icon-btn{width:33px;height:33px}
+  #infoPanelBtn{display:flex}
+  .msg-row .msg-ava{width:26px;height:26px}
+  .bubble{max-width:86%;font-size:14.5px}
+  .msg-media.img-frame{width:min(270px,70vw)}
+  .msg-media.video-frame{width:min(280px,72vw)}
+}
+

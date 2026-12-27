@@ -1,0 +1,50 @@
+/* ============ XABARLAR: guruhlash, media, skeleton, tick ============ */
+.older-bar{display:flex;align-items:center;justify-content:center;gap:7px;margin:2px auto 12px;padding:7px 14px;border-radius:99px;font-size:11.5px;font-weight:750;color:var(--muted);background:var(--glass-strong);border:1px solid var(--line);box-shadow:var(--shadow-sm);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);cursor:pointer;transition:background .16s ease,color .16s ease,transform .2s var(--ease-spring)}
+.older-bar:hover{background:var(--surface-2);color:var(--ink);transform:translateY(-1px)}
+.msg-row > .swipe-hint{background:rgba(var(--accent-rgb),.16);color:var(--accent-text);border:1px solid rgba(var(--accent-rgb),.26)}
+.msg-row.swipe-ready > .swipe-hint{opacity:1;transform:scale(1.06)}
+.msg-row.dragging-swipe > .bubble{transition:none}
+.msg-row.release-swipe > .bubble{transition:transform .38s var(--ease-spring)}
+.msg-row .msg-ava{transition:opacity .18s ease,transform .22s var(--ease-spring)}
+.msg-row.grp-first:not(.mine):not(.system) > .msg-ava,.msg-row.grp-mid:not(.mine):not(.system) > .msg-ava{opacity:0;transform:scale(.72);pointer-events:none}
+.msg-row.grp-mid:not(.mine),.msg-row.grp-last:not(.mine){margin-top:1px}
+.msg-row.mine.grp-mid,.msg-row.mine.grp-last{margin-top:1px}
+.msg-row.grp-first > .bubble,.msg-row.grp-single > .bubble{margin-top:4px}
+.msg-row.grp-first:not(.mine) > .bubble{border-top-left-radius:18px;border-bottom-left-radius:7px}
+.msg-row.grp-mid:not(.mine) > .bubble{border-top-left-radius:7px;border-bottom-left-radius:7px}
+.msg-row.grp-last:not(.mine) > .bubble{border-top-left-radius:7px;border-bottom-left-radius:16px}
+.msg-row.grp-single:not(.mine) > .bubble{border-top-left-radius:18px;border-bottom-left-radius:18px}
+.msg-row.mine.grp-first > .bubble,.msg-row.mine.grp-single > .bubble{border-top-right-radius:18px;border-bottom-right-radius:7px}
+.msg-row.mine.grp-mid > .bubble{border-top-right-radius:7px;border-bottom-right-radius:7px}
+.msg-row.mine.grp-last > .bubble{border-top-right-radius:7px;border-bottom-right-radius:16px}
+.msg-row.mine.grp-single > .bubble{border-top-right-radius:18px;border-bottom-right-radius:18px}
+.msg-row .bubble .meta{transition:opacity .16s ease}
+.msg-row.mine > .bubble .tick svg{width:12px;height:12px;fill:currentColor}
+.tick.pending{display:inline-flex;align-items:center;justify-content:center;width:12px;height:12px;color:rgba(255,255,255,.86);letter-spacing:0}
+.tick.pending svg{animation:spin 1.7s cubic-bezier(.45,.05,.55,.95) infinite}
+.tick.sent{color:rgba(255,255,255,.8)}
+.tick.read{color:#d9fbff;text-shadow:0 0 10px rgba(140,240,255,.7)}
+.msg-row.sending > .bubble{box-shadow:0 8px 22px rgba(var(--accent-rgb),.2),0 0 0 1px rgba(var(--accent-rgb),.14)}
+.msg-row.failed > .bubble{box-shadow:0 0 0 1.5px rgba(var(--red-rgb),.7)}
+.msg-row.img-cluster:not(.img-first){margin-top:-5px}
+.msg-row.img-cluster > .bubble.media{padding:3px}
+.msg-row.img-cluster > .bubble.media .msg-media{border-radius:12px}
+.msg-row.img-cluster:not(.img-last):not(.mine) > .msg-ava,.msg-row.img-cluster:not(.img-last).mine > .msg-ava{visibility:hidden}
+.msg-row.img-first > .bubble.media{border-top-left-radius:18px;border-top-right-radius:18px}
+.msg-row.img-last > .bubble.media{border-bottom-left-radius:16px;border-bottom-right-radius:16px}
+.msg-row.mine.img-last > .bubble.media{border-bottom-right-radius:16px}
+.msg-media.video-frame{background:#05070f;cursor:zoom-in}
+.msg-media.video-frame video{object-fit:cover;pointer-events:none}
+.msg-media .media-play{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none;z-index:2}
+.msg-media .media-play span{width:48px;height:48px;border-radius:50%;background:rgba(8,12,22,.55);border:1px solid rgba(255,255,255,.28);display:flex;align-items:center;justify-content:center;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:0 10px 26px rgba(0,0,0,.32);transition:transform .26s var(--ease-spring)}
+.msg-media.video-frame:hover .media-play span{transform:scale(1.08)}
+.msg-media .media-play svg{width:20px;height:20px;fill:#fff;margin-left:2px}
+.msg-media.error{display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:12px;background:var(--surface-2)}
+.msg-media.error::after{content:"Rasm yuklanmadi";font-weight:650}
+.msg-media.error .msg-img,.msg-media.error video{display:none}
+.msg-skeleton .sk-bubble{height:52px}
+.msg-skeleton .sk-bubble:nth-child(2){max-width:54%}
+.msg-skeleton .sk-bubble:nth-child(3){height:38px;max-width:34%}
+.msg-skeleton .sk-bubble:nth-child(4){height:72px;max-width:68%}
+.msg-skeleton .sk-bubble:nth-child(5){max-width:44%}
+

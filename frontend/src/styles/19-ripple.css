@@ -1,0 +1,7 @@
+/* ============ RIPPLE ============ */
+.ripple-ink{position:absolute;border-radius:50%;background:rgba(255,255,255,.28);pointer-events:none;transform:scale(0);animation:rippleInk .6s ease-out forwards;z-index:1}
+@keyframes rippleInk{to{transform:scale(2.6);opacity:0}}
+.btn,.icon-btn,.side-plus-btn,.side-menu-btn,.g-act,.g-add-btn,.add-contact-btn,.side-tabs button,.circle-btn,.btn-save,.btn-cancel,.rec-act{position:relative;overflow:hidden}
+.side-plus-btn,.g-act,.side-tabs button,.circle-btn,.icon-btn{isolation:isolate}
+.icon-btn svg,.side-plus-btn svg,.circle-btn svg,.btn svg{position:relative;z-index:2}
+

@@ -1,0 +1,77 @@
+== 1. Sozlamalar ==
+  ✔ settings auth talab qiladi
+  ✔ sozlamalar standart qiymatlari
+  ✔ sozlamalar saqlandi
+  ✔ sozlamalar WS dalda uzatiladi
+  ✔ noto'g'ri qiymatlar cheklandi
+  ✔ sozlamalar GET da saqlanib qoldi
+== 2. Qurilmalar ==
+  ✔ devices auth talab qiladi
+  ✔ joriy qurilma ma'lumoti
+  ✔ kirish tarixida yozuv bor
+  ✔ tarix tozalandi
+  ✔ tozalangandan keyin tarix bo'sh
+== 3. Kanallar ==
+  ✔ kanal yaratildi
+  ✔ a'zo kanal haqida chat_new oldi
+  ✔ kanalga oddiy a'zo post yubora olmaydi (toast)
+  ✔ ruxsatsiz post saqlanmadi
+  ✔ kanal egasi post yubordi va a'zo oldi
+  ✔ kanal egasi a'zo qo'shdi
+  ✔ yangi a'zo kanal chat_new oldi
+  ✔ kanal posti barcha a'zolarga bordi
+  ✔ kanal read faqat egasiga boradi
+  ✔ kanal read boshqa a'zolarga oshkor bo'lmaydi
+  ✔ kanalda typing bloklangan
+  ✔ kanalda oddiy a'zo pin qila olmaydi
+  ✔ kanalda qo'ng'iroq bloklangan
+  ✔ kanalda oddiy a'zo boshqa a'zoni qo'sha olmaydi (403)
+  ✔ kanal taklif tokeni mavjud
+  ✔ D taklif havolasi orqali kanalga qo'shildi
+  ✔ B kanaldan chiqdi
+  ✔ B chat_deleted oldi
+  ✔ chiqqan a'zo kanal xabarlarini ko'ra olmaydi
+  ✔ kanal egasi chiqdi
+  ✔ kanal egaligi C ga o'tdi
+  ✔ yangi egasi kanalni tahrirladi
+  ✔ kanalning yangi egasi post yubora oladi
+== 4. Saqlangan xabarlar ==
+  ✔ saqlangan xabarlar chati ochildi
+  ✔ saqlangan chat idempotent
+  ✔ boshqa foydalanuvchi saqlanganga kira olmaydi
+  ✔ saqlanganga xabar yuborildi
+  ✔ xabar saqlanganga uzatildi
+  ✔ saqlangan xabarlar ro'yxati
+  ✔ saqlanganda qo'ng'iroq bloklangan
+== 5. Oflayn qo'ng'iroq: bekor qilish va timeout/missed ==
+  ✔ A B ni kontaktga qo'shdi
+  ✔ oflayn do'stga gudok (call_pending)
+  ✔ bekor qilingan qo'ng'iroq declined
+  ✔ bekor qilingan qo'ng'iroq uchun jiringlash yo'q
+  ✔ timeout uchun call_pending keldi
+  ✔ javobsiz qo'ng'iroq call_timeout oldi
+  ✔ oflayn foydalanuvchi kirganda missed_calls push oldi
+== 6. Frontend yangi funksiyalar ==
+  ✔ frontend: akkauntlar modal
+  ✔ frontend: 3 tagacha akkaunt
+  ✔ frontend: akkaunt almashtirish
+  ✔ frontend: yangi akkaunt qo'shish
+  ✔ frontend: bo'limlar paneli
+  ✔ frontend: bo'lim filtri
+  ✔ frontend: kanal yaratish
+  ✔ frontend: kanal read-only
+  ✔ frontend: sozlamalar modal
+  ✔ frontend: sozlamalar 6 tab
+  ✔ frontend: tungi rejim
+  ✔ frontend: tungi rejim saqlash
+  ✔ frontend: jildlar
+  ✔ frontend: qurilmalar
+  ✔ frontend: xotira hisobi
+  ✔ frontend: saqlangan xabarlar menyusi
+  ✔ frontend: push stack
+  ✔ frontend: call quality
+  ✔ frontend: ko'p STUN
+  ✔ frontend: offline call frontend
+  ✔ frontend: yangi stikerlar
+
+NATIJA: 69 ta o'tdi, 0 ta yiqildi

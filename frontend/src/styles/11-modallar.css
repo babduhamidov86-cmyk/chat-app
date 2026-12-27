@@ -1,0 +1,25 @@
+/* ============ MODALLAR ============ */
+.overlay{position:fixed;inset:0;z-index:80;display:flex;align-items:center;justify-content:center;padding:18px;background:rgba(3,5,14,.66);
+  -webkit-backdrop-filter:blur(10px) saturate(120%);backdrop-filter:blur(10px) saturate(120%);animation:overlayIn .2s ease}
+.modal{position:relative;width:100%;max-width:370px;max-height:90vh;overflow-y:auto;padding:26px 22px 22px;border-radius:28px;text-align:center;color:var(--ink);
+  background:linear-gradient(170deg,rgba(29,37,74,.97) 0%,rgba(12,17,42,.985) 100%);border:1px solid rgba(255,255,255,.11);
+  box-shadow:0 40px 100px rgba(0,0,0,.7),inset 0 1px 0 rgba(255,255,255,.12);animation:modalIn .32s cubic-bezier(.2,.95,.25,1.08)}
+.modal h2{margin:0 0 18px;font-size:18px;font-weight:850;letter-spacing:-.015em;color:#f4f6ff}
+.modal .field{text-align:left}
+.modal-lead{color:#8b97c2;font-size:13px;margin:-8px 0 16px;line-height:1.55;text-align:left}
+.m-actions{display:flex;gap:10px;margin-top:8px}
+.m-actions button{flex:1;padding:13px;border-radius:15px;font-weight:750;font-size:14px;position:relative;overflow:hidden;transition:.16s}
+.btn-save{background:var(--grad-brand);color:#fff;box-shadow:0 10px 24px rgba(90,90,255,.36),inset 0 1px 0 rgba(255,255,255,.26)}
+.btn-save:hover{filter:brightness(1.08);transform:translateY(-1px)}
+.btn-cancel{background:rgba(255,255,255,.06);color:#aab6dd;border:1px solid rgba(255,255,255,.08)}
+.btn-cancel:hover{background:rgba(255,255,255,.11)}
+.modal-x{position:absolute;top:12px;right:12px;width:34px;height:34px;border-radius:12px;color:#9aa6d1;font-size:21px;line-height:1;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.07);transition:.2s;z-index:4}
+.modal-x:hover{color:#fff;background:rgba(255,255,255,.12);transform:rotate(90deg)}
+.modal-choice{display:flex;flex-direction:column;gap:9px;margin-top:4px}
+.modal-choice button{padding:14px;border-radius:15px;font-weight:750;font-size:14px;position:relative;overflow:hidden}
+.mc-danger{background:linear-gradient(135deg,rgba(255,80,110,.24),rgba(255,80,110,.1));color:#ff9cad;border:1px solid rgba(255,93,115,.36) !important}
+.mc-plain{background:rgba(255,255,255,.06);color:#dbe2ff;border:1px solid rgba(255,255,255,.08)}
+.mc-cancel{background:transparent;color:#8390bd;margin-top:1px}
+@keyframes modalIn{from{opacity:0;transform:translateY(18px) scale(.94)}to{opacity:1;transform:none}}
+@keyframes sheetUp{from{transform:translateY(26px);opacity:.3}to{transform:none;opacity:1}}
+

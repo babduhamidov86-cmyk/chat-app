@@ -1,0 +1,18 @@
+services:
+  app:
+    build: .
+    image: global-messenger:latest
+    restart: unless-stopped
+    ports:
+      - "${PORT:-8000}:8000"
+    environment:
+      TELEGRAM_BOT_TOKEN: ${TELEGRAM_BOT_TOKEN:-}
+      TELEGRAM_BOT_USERNAME: ${TELEGRAM_BOT_USERNAME:-}
+      HOST: 0.0.0.0
+      PORT: 8000
+      CHAT_APP_DATA_DIR: /data
+    volumes:
+      - chat-data:/data
+
+volumes:
+  chat-data:

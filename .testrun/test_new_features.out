@@ -1,0 +1,43 @@
+[1] reply, reaction, pin, read, delete, forward
+  ✔ A xabari B ga keldi
+  ✔ reply_to saqlandi
+  ✔ reply obyekti to'ldirildi
+  ✔ B reaksiyasi A ga keldi
+  ✔ reaksiya toggle (olib tashlash)
+  ✔ reaksiya almashtirildi (1 ta qoladi)
+  ✔ ruxsat etilmagan emoji rad etildi
+  ✔ pin B ga keldi
+  ✔ GET messages pins qaytaradi
+  ✔ boshqa chatda pin yo'q
+  ✔ pin olib tashlandi
+  ✔ unread: B da A yuborgan 2 ta o'qilmagan xabar
+  ✔ onlayn B ga delivered_at qo'yildi
+  ✔ A ko'rinishida read_at hali 0
+  ✔ read hodisasi A ga keldi
+  ✔ read hodisasi B ga ham keldi (user_id bilan)
+  ✔ A ko'rinishida read_at o'rnatildi
+  ✔ avvalgi xabarlar ham read bo'ldi
+  ✔ unread 0 ga tushdi
+  ✔ B ga message_deleted (for_all=False)
+  ✔ A ga 'men uchun' o'chirish haqida xabar kelmadi
+  ✔ B ro'yxatida m1 yo'q
+  ✔ A ro'yxatida m1 bor
+  ✔ javob xabari va reply saqlanib qoldi
+  ✔ A ga message_deleted (for_all=True)
+  ✔ B ga message_deleted (for_all=True)
+  ✔ m4 ikkala ro'yxatdan o'chdi
+  ✔ o'chgan xabar pini ham tozalandi
+  ✔ o'chirilgan xabarga reply_to tozalandi
+  ✔ begona xabarni 'all' bilan o'chirish -> faqat men uchun
+  ✔ A ga bu haqda event kelmadi
+  ✔ m3 A da bor, B da yo'q
+  ✔ tahrirda reply obyekti saqlanadi
+  ✔ forward C ga keldi
+  ✔ forwarded_from / name to'g'ri
+  ✔ forward zanjiri asl muallifni saqlaydi
+  ✔ begona xabarni forward qilib bo'lmaydi
+  ✔ begona reaksiya qo'sha olmadi
+  ✔ begona pin qila olmadi
+  ✔ A ga begona reaksiya eventi kelmadi
+
+NATIJA: 40 ta o'tdi, 0 ta yiqildi

@@ -1,0 +1,30 @@
+  ✔ tokensiz kontaktlar 401
+  ✔ bo'sh kontaktlar ro'yxati
+  ✔ bo'sh raqam rad etildi
+  ✔ noto'g'ri raqam rad etildi
+  ✔ mavjud bo'lmagan raqam 404
+  ✔ o'zini kontaktga qo'shib bo'lmaydi
+  ✔ o'z ID sini qo'shib bo'lmaydi
+  ✔ telefon orqali kontakt qo'shildi
+  ✔ kontaktda ism, raqam, chat_id, online bor
+  ✔ A ro'yxatida 1 ta kontakt
+  ✔ B ro'yxati bo'sh (bir tomonlama)
+  ✔ takror qo'shish idempotent
+  ✔ dublikat yo'q
+  ✔ kontaktdan o'chirish
+  ✔ o'chirgach ro'yxat bo'sh
+  ✔ B o'zini qo'sha olmaydi
+  ✔ qayta qo'shilib saqlanadi
+  ✔ frontend: switchSideTab
+  ✔ frontend: loadContacts
+  ✔ frontend: renderContacts
+  ✔ frontend: openContactModal
+  ✔ frontend: addContactByPhone
+  ✔ frontend: addCurrentPeerContact
+  ✔ frontend: removeContact
+  ✔ frontend: tg_last_chat
+  ✔ frontend: resyncAfterReconnect
+  ✔ frontend: handleSessionExpired
+  ✔ sahifada kontakt modal mavjud
+
+NATIJA: 28 ta o'tdi, 0 ta yiqildi

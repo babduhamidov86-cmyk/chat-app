@@ -1,0 +1,32 @@
+/* ============ ASOSIY PANEL ============ */
+#mainPane{flex:1;display:flex;flex-direction:column;min-width:0;position:relative;overflow:hidden;
+  background:linear-gradient(180deg,rgba(8,12,28,.42) 0%,rgba(5,8,18,.62) 100%)}
+#emptyPane{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:30px;gap:6px;position:relative;animation:fadeUp .55s ease both}
+.empty-scene{position:relative;width:236px;height:236px;margin-bottom:10px;flex:0 0 auto}
+.es-orbit{position:absolute;border-radius:50%;pointer-events:none}
+.es-orbit.o1{inset:4px;border:1px solid rgba(140,130,255,.22);animation:spinSlow 28s var(--ease-spin) infinite}
+.es-orbit.o1::before{content:"";position:absolute;top:-4px;left:50%;width:9px;height:9px;margin-left:-4px;border-radius:50%;background:linear-gradient(135deg,#9ff3ff,#4a9dff);box-shadow:0 0 14px rgba(100,200,255,.9)}
+.es-orbit.o2{inset:30px;border:1px solid rgba(53,208,255,.2);animation:spinSlowR 20s var(--ease-spin) infinite}
+.es-orbit.o2::before{content:"";position:absolute;bottom:-4px;left:50%;width:8px;height:8px;margin-left:-4px;border-radius:50%;background:linear-gradient(135deg,#ffb3d9,#ff5ca8);box-shadow:0 0 14px rgba(255,92,168,.9)}
+.es-orbit.o3{inset:56px;border:1px dashed rgba(255,255,255,.12);animation:spinSlow 38s var(--ease-spin) infinite reverse}
+.es-core{position:absolute;left:50%;top:50%;width:94px;height:94px;margin:-47px 0 0 -47px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  background:radial-gradient(circle at 32% 26%,#cdc0ff 0%,#8a6cff 32%,#4a44d8 64%,#1d2060 100%);
+  box-shadow:0 0 74px rgba(110,90,255,.6),0 24px 60px rgba(0,0,0,.5),inset -10px -12px 28px rgba(10,10,60,.55),inset 8px 8px 22px rgba(255,255,255,.26);
+  animation:coreFloat 6s ease-in-out infinite}
+.es-core svg{width:40px;height:40px;fill:#fff;filter:drop-shadow(0 5px 10px rgba(20,10,90,.55));animation:coreTilt 6s ease-in-out infinite}
+.es-pill{position:absolute;display:flex;align-items:center;justify-content:center;border-radius:16px;font-size:17px;
+  background:linear-gradient(180deg,rgba(36,46,92,.84),rgba(16,22,52,.9));border:1px solid rgba(255,255,255,.12);
+  box-shadow:0 12px 28px rgba(0,0,0,.42),inset 0 1px 0 rgba(255,255,255,.14);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.es-pill.p1{width:52px;height:44px;left:4px;top:38px;border-bottom-left-radius:7px;animation:pillFloat 5.2s ease-in-out infinite}
+.es-pill.p2{width:46px;height:46px;right:2px;top:74px;border-radius:50%;animation:pillFloat 4.6s .6s ease-in-out infinite}
+.es-pill.p3{width:50px;height:42px;right:24px;bottom:16px;border-bottom-right-radius:7px;animation:pillFloat 5.6s .3s ease-in-out infinite}
+.empty-eyebrow{font-size:9.5px;font-weight:850;letter-spacing:.22em;text-transform:uppercase;color:#8f84ff;padding:5px 12px;border-radius:999px;background:rgba(124,92,255,.1);border:1px solid rgba(140,124,255,.22)}
+.empty-title{font-size:24px;font-weight:850;letter-spacing:-.025em;color:#f2f4ff;margin-top:8px;background:linear-gradient(120deg,#fff 30%,#b8c4ff 70%,#7fe0ff 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.empty-sub{color:#8b97c2;font-size:13.5px;line-height:1.68;max-width:330px;margin-top:2px}
+.empty-chips{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:12px}
+.empty-chips span{padding:6px 12px;border-radius:999px;font-size:11.5px;font-weight:700;color:#aeb9e2;background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.08)}
+@keyframes spinSlowR{to{transform:rotate(-360deg)}}
+@keyframes coreFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+@keyframes coreTilt{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(6deg)}}
+@keyframes pillFloat{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-10px) rotate(2deg)}}
+

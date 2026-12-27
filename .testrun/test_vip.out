@@ -1,0 +1,9 @@
+  ✔ VIP request_code 20 marta -> 429 yo'q
+  ✔ VIP 10 marta xato -> 400, 429/attempts blok yo'q
+  ✔ VIP xato urinishlari attempts ni oshirmaydi
+  ✔ VIP eskirgan kod bilan ham kirdi (200)
+  ✔ VIP token /api/me ishlaydi, phone bilan
+  ✔ VIP token 75 ta contacts/add -> 429 yo'q
+  ✔ oddiy raqam: 8x503, 9-si 429
+
+NATIJA: 7 ta o'tdi, 0 ta yiqildi
